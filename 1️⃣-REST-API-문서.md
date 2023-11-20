@@ -81,7 +81,6 @@ Content-Type: application/json
 | --- | --- | --- | :---: |
 | id | string | 생성된 사용자 고유 식별자(UUID) | O |
 | email | string | 생성된 사용자 이메일 | O |
-| createdAt | string | 생성된 사용자 생성 시간(ISO string) | O |
 
 ### 응답 예제
 
@@ -95,7 +94,7 @@ Content-Type: application/json
   "message": "회원가입 성공했습니다.",
   "data": {
     "id": "68e6bfa3-64f6-424f-9bcd-afa7ead060ce",
-    "email": "test@gmail.com"
+    "email": "test@gmail.com",
   }
 }
 ```
@@ -135,9 +134,8 @@ Content-Type: application/json
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| id | string(UUID) | 생성된 사용자 고유 식별자 | O |
-| email | string | 생성된 사용자 이메일 | O |
-| createdAt | string | 생성된 사용자 생성 시간(ISO string) | O |
+| id | string | 로그인 된 사용자 고유 식별자(UUID) | O |
+| email | string | 로그인 된 사용자 이메일 | O |
 
 ### 응답 예제
 
