@@ -48,7 +48,7 @@
 | `POST` | `/auth/sign-in` | 로그인 | X | ✅ |
 | `GET` | `/categories` | 카테고리 목록 조회 | O | ✅ |
 | `PUT` | `/budgets/{year}/{month}` | 월별 예산 설정 | O | ✅ |
-| `GET` | `/budgets/recommendation` | 월별 예산 추천 | O | ✅ |
+| `GET` | `/budgets/{year}/{month}/recommendation` | 월별 예산 추천 | O | ✅ |
 | `POST` | `/expenses` | 지출 생성 | O | ✅ |
 | `PATCH` | `/expenses/{id}` | 지출 수정 | O | ✅ |
 | `GET` | `/expenses/{id}` | 지출 상세 조회 | O | ✅ |
@@ -312,16 +312,23 @@ Content-Type: application/json
 ### 요청 URL & 헤더
 
 ```
-GET /budgets/recommendation
+GET /budgets/{year}/{month}/recommendation
 Cookie: accessToken={JWT}
 Content-Type: application/json
 ```
 
 ### 요청 파라미터
 
-| Name | Type | Description | Required |
-| --- | --- | --- | :---: |
-| totalAmount | number | 총 예산 금액(단위: 원) | O |
+| Name | Description | Required |
+| --- | --- | :---: |
+| year | 추천받을 예산 연도(YYYY) | O |
+| month | 추천받을 예산 월(MM) | O |
+
+### 요청 파라미터
+
+| Name | Description | Required |
+| --- | --- | :---: |
+| totalAmount | 총 예산 금액(단위: 원) | O |
 
 ### 응답 본문(data: JSON)
 
