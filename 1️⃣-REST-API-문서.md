@@ -228,6 +228,7 @@ Content-Type: application/json
 ## 월별 예산 설정
 
 - 설정한 월별 예산이 없으면 새로 생성하고, 있으면 일괄 업데이트 합니다.
+- 설정하지 않은 카테고리에 대해서는 `amount: 0`으로 설정되어 응답에 포함됩니다.
 
 ### 요청 URL & 헤더
 
@@ -294,6 +295,10 @@ Content-Type: application/json
       {
 	"categoryId": 2,
 	"amount": 380000
+      },
+      {
+	"categoryId": 3,
+	"amount": 0
       }
     ]
   }
