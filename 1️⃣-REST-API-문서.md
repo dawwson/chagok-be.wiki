@@ -3,7 +3,7 @@
 - 이 문서는 `Budget Keeper` 의 `REST API` 사용법을 안내합니다.
 - 로그인 성공시 `Set-Cookie` 헤더로 `JWT`가 발급됩니다. 
 - 회원가입과 로그인을 제외한 모든 요청에는 `Cookie` 헤더로 `JWT`를 포함합니다.
-- 모든 엔드포인트에서 응답 파라미터, 경로변수, 본문에 대한 유효성 검사를 진행합니다. 유효하지 않은 데이터일 경우 `400 Bad Request` 로 반환합니다.
+- 모든 엔드포인트에서 요청 파라미터, 경로변수, 본문에 대한 유효성 검사를 진행합니다. 유효하지 않은 데이터일 경우 `400 Bad Request` 로 반환합니다.
 
 <br>
 
@@ -312,12 +312,12 @@ Content-Type: application/json
 ### 요청 URL & 헤더
 
 ```
-POST /budgets/recommendation
+GET /budgets/recommendation
 Cookie: accessToken={JWT}
 Content-Type: application/json
 ```
 
-### 요청 본문
+### 요청 파라미터
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
