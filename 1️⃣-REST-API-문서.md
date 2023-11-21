@@ -528,7 +528,7 @@ Content-Type: application/json
 
 - 총 지출 합계와 카테고리별 지출 합계를 포함하여, 기간별 지출 목록을 조회합니다.
 - [ 카테고리, 지출 금액 구간 ] 필터링을 할 수 있습니다.
-- 총 지출 합계와 카테고리 별 지출 합계에서 합계 제외 처리한 지출은 제외됩니다. 그러나 지출 목록에서는 보입니다.
+- 총 지출 합계와 카테고리 별 지출 합계에서 합계 제외 처리한 지출은 제외됩니다. 그러나 지출 목록에서는 포함됩니다.
 
 ### 요청 URL & 헤더
 
@@ -553,13 +553,13 @@ Content-Type: application/json
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
 | totalAmount | number | 총 지출 합계(단위: 원) | O |
-| totalAmountByCategory | CategoryWithTotalAmount | 카테고리별 지출 합계(없으면 빈 배열) | O |
+| totalAmountsByCategory | CategoryWithTotalAmount | 카테고리별 지출 합계(없으면 빈 배열) | O |
 | expenses | Expense [ ] | 지출 목록(없으면 빈 배열) | O |
 - CategoryWithTotalAmount
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| id | number | 카테고리 고유 식별자 | O |
+| categoryId | number | 카테고리 고유 식별자 | O |
 | name | number | 카테고리 이름 | O |
 | totalAmount | number | 카테고리 지출 합계(단위: 원) | O |
 - Expense
