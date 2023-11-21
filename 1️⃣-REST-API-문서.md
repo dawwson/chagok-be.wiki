@@ -734,8 +734,8 @@ Content-Type: application/json
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| comparedToLastMonth | ComparedToLastMonth | 지난 달/이번 달 카테고리 별 지출 합계 | O |
-| comparedToLastWeek | ComparedToLastWeek | 7일 전/오늘 카테고리 별 지출 합계 | O |
+| comparedToLastMonth | ComparedToLastMonth[ ] | 지난 달/이번 달 카테고리 별 지출 합계 | O |
+| comparedToLastWeek | ComparedToLastWeek[ ] | 7일 전/오늘 카테고리 별 지출 합계 | O |
 - ComparedToLastMonth
 
 | Name | Type | Description | Required |
