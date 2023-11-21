@@ -586,19 +586,19 @@ Content-Type: application/json
     "totalAmount": 40000,
     "totalAmountByCategory": [
       {
-        "id": 1,
+        "categoryId": 1,
         "name": "식비",
-        "totalAmount": "15000"
+        "totalAmount": 15000
       },
       {
-        "id": 2,
+        "categoryId": 2,
         "name": "교통",
-        "totalAmount": "10000"
+        "totalAmount": 10000
       },
       {
-        "id": 7,
+        "categoryId": 7,
         "name": "의류",
-        "totalAmount": "40000"
+        "totalAmount": 40000
       }
     ],
     "expenses": [
