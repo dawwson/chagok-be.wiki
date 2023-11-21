@@ -705,6 +705,19 @@ Content-Type: application/json
 }
 ```
 
+- 실패 - 존재하지 않거나 접근 권한이 없음(보안을 위해 404로 처리합니다.)
+
+```bash
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "message": "지출이 존재하지 않습니다.",
+  "error": "Not Found",
+  "statusCode": 404
+}
+```
+
 ## 지출 통계
 
 - 지난 달/요일 대비 지출 총액, 카테고리 별 소비율 통계를 조회합니다.
