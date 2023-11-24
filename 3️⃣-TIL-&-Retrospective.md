@@ -1,4 +1,4 @@
-# TIL
+# ✨ TIL
 ## ✅ NestJS
 ### 요청으로 들어오는 값을 `DTO` 클래스로 형변환 시키는 방법
 - `REST API`를 만들 때 보통 `JSON` 포맷을 사용하여 데이터를 전송한다. 이때 요청으로 들어오는 `JSON`은 자바스크립트 리터럴 객체이지, 클래스의 인스턴스가 아니다.
@@ -92,7 +92,7 @@ CMD ["npm", "run", "start"]
 
 <br>
 
-# Retrospective(with 4L)
+# ✨ Retrospective(with 4L)
 
 
 ## 2023.11.25
