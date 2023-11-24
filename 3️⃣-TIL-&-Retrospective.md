@@ -1,5 +1,5 @@
 # TIL
-## NestJS
+## ✅ NestJS
 ### 요청으로 들어오는 값을 `DTO` 클래스로 형변환 시키는 방법
 - `REST API`를 만들 때 보통 `JSON` 포맷을 사용하여 데이터를 전송한다. 이때 요청으로 들어오는 `JSON`은 자바스크립트 리터럴 객체이지, 클래스의 인스턴스가 아니다.
 - 이 값을 가공하거나 추가하는 등의 비즈니스 로직이 수반되는데, 리터럴 객체인 경우 받은 값을 가공하는 로직을 별도의 함수에서 처리해야 한다.
@@ -29,11 +29,11 @@ providers: [
 
 <br>
 
-## TypeORM
+## ✅ TypeORM
 
-## PostgreSQL
+## ✅ PostgreSQL
 
-## JavaScript
+## ✅ JavaScript
 ### `Number()`와 `parseInt()`의 차이
 - 파라미터로 `null`을 넘겨줄 때
 ```js
@@ -49,7 +49,7 @@ parseInt(undefined); // NaN
 
 <br>
 
-## Docker
+## ✅ Docker
 ### 빌드 스테이지와 실행 스테이지 나누기
 - 빌드 이미지와 실행 이미지를 나누는 것을 `Multi Stage Build`라고 한다.
 - 여러 스테이지에서 빌드하고 최종적으로 실행에 필요한 최소한의 파일만 포함시키기 위함이다.
