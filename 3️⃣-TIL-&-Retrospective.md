@@ -49,6 +49,49 @@ parseInt(undefined); // NaN
 
 <br>
 
+## Docker
+### 빌드 스테이지와 실행 스테이지 나누기
+- 빌드 이미지와 실행 이미지를 나누는 것을 `Multi Stage Build`라고 한다.
+- 여러 스테이지에서 빌드하고 최종적으로 실행에 필요한 최소한의 파일만 포함시키기 위함이다.
+- 빌드 스테이지에서는 빌드에 필요한 도구와 의존성을 포함하고, 실행 스테이지에서는 최소한의 파일만 갖는 이미지를 실행하여 깔끔하게 컨테이너를 관리할 수 있다.
+- `FROM`을 기준으로 작업 공간이 분리된다.
+- 빌드 후에 빌드 스테이지의 `WORKDIR`은 자동으로 삭제된다.
+- 참고 자료
+  - [Dockerfile Multi Stage](https://malwareanalysis.tistory.com/417)
+  - [Docker multi-stage build를 통해 이미지 경량화하기](https://www.hahwul.com/2020/10/07/docker-multistage-build-for-optimazation/)
+- **`Multi Stage`로 작성한 `Dockerfile`**
+```dockerfile
+# --빌드 스테이지--
+# 기반이 되는 이미지 레이어
+FROM node:18 AS builder
+# 작업 디렉토리 설정
+WORKDIR /usr/app/source
+# 앱의 소스 코드 복사
+COPY . .
+# 의존성 설치(package-lock.json 기준 & dev-Dependencies 포함)
+RUN npm ci
+# 빌드
+RUN npm run build
+
+# --실행 스테이지--
+# 기반이 되는 이미지 레이어
+FROM node:18
+# 작업 디렉토리 설정
+WORKDIR /usr/app/build
+# 빌드한 소스 코드 복사(실행에 필요한 것만)
+COPY --from=builder /usr/app/source/package*.json .
+COPY --from=builder /usr/app/source/dist ./dist
+COPY --from=builder /usr/app/source/.production.env .
+# 의존성 설치(dev-Dependencies 제외)
+RUN npm ci --only=production
+# 노출할 포트 지정
+EXPOSE 5190
+# 앱 실행
+CMD ["npm", "run", "start"]
+```
+
+<br>
+
 # Retrospective(with 4L)
 
 
