@@ -90,6 +90,49 @@ EXPOSE 5190
 CMD ["npm", "run", "start"]
 ```
 
+### 🔸 `.dockerIgnore` 작성하기
+- `src`, `package.json`, `package-lock.json`, `.env`, `tsconfig.json`, `tsconfig.build.json` 을 제외하고 모두 .dockerignore에 넣어줘야 된다. 나머지는 프로덕션 앱 실행에는 필요없는 파일들이다.
+- 참고 자료
+  - [참고 깃허브](https://github.com/Saluki/nestjs-template/blob/master/.dockerignore)
+- 실제 작성한 `.dockerignore` 파일
+```
+# Versioning and metadata
+.git
+.gitignore
+.dockerignore
+
+# 빌드 결과물들
+dist
+node_modules
+coverage
+
+# 프로덕션과 관련없는 환경변수 파일
+.development.env
+.template.env
+.test.env
+
+# 프로덕션과 관련없는 파일들
+.github
+.idea
+database
+test
+.eslintrc.js
+.prettierrc
+docker-compose.db.yml
+Dockerfile
+init.sql
+nest-cli.json
+README.md
+```
+
+### 🔸 빌드 & 실행
+- 빌드
+```bash
+docker build --platform linux/amd64 -t [이미지 이름] [Dockerfile 경로]
+```
+  - ddd
+
+
 <br>
 
 # ✨ Retrospective(with 4L)
