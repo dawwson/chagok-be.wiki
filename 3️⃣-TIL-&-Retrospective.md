@@ -512,11 +512,11 @@ docker run [실행 옵션] [이미지이름]
 
 <br>
 
-### ✨ 생각해봐야 할 것
+### ✨ 빌드 결과 및 생각해봐야 할 것
 - `Multi Stage Build` 결과
   - 빌드 스테이지에서 실행 스테이지로 넘어오면서 이미지 크기를 약 `300MB` 정도 줄일 수 있었다.(`1.49GB` -> `1.2GB`)
-
-<img width="275" alt="스크린샷 2023-11-22 오후 5 30 30" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3ebd0c88-f5c6-4837-9023-27271156caaa">
+    
+    <img width="275" alt="스크린샷 2023-11-22 오후 5 30 30" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3ebd0c88-f5c6-4837-9023-27271156caaa">
 
 - 프로덕션 환경에서 환경 변수 파일`.env`이 컨테이너 안에 들어있는게 보안상 괜찮을까?
   - `GPT` 피셜로는 테스트나 로컬 개발 환경이 아니라면 `.env` 파일 말고 다르게 관리하는 게 좋다고 한다.
