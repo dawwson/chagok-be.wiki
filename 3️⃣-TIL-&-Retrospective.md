@@ -162,10 +162,10 @@ this.dataSource
 ### ✨ TypeORM + PostgreSQL 타임존
 - 데이터가 생성, 수정, 삭제될 때는 PostgreSQL에 설정된 타임존 기준으로 데이터가 들어간다.
 - 데이터를 조회할 때는 UTC로 반환된다.
-- Node, TypeORM, PostgreSQL, Docker의 타임존 관련 변수를 모두 변경해봤는데 결과가 위와 동일했다.
-- 만약 예를 들어, 데이터를 한국 시간 기준으로 반환해달라는 요구사항이 생긴다면 날짜/시간 관련 라이브러리(day.js, js-joda 등)를 사용해서 데이터를 응답하기 전에 변환해줘야 할 것 같다.
+- `Node`, `TypeORM`, `PostgreSQL`, `Docker`의 타임존 관련 변수를 모두 변경해봤는데 결과가 위와 동일했다.
+- 만약 예를 들어, 데이터를 한국 시간 기준으로 반환해달라는 요구사항이 생긴다면 날짜/시간 관련 라이브러리(`day.js`, `js-joda` 등)를 사용해서 데이터를 응답하기 전에 변환해줘야 할 것 같다.
   - 참고 자료
-    - 
+    - [js-joda 로 TypeORM Date 타입 대체하기 (with NestJS)](https://jojoldu.tistory.com/600)
 
 ## 🔸 PostgreSQL
 ### ✨ INNER JOIN vs LEFT JOIN
