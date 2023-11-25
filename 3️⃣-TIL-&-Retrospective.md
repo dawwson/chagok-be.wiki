@@ -43,7 +43,17 @@ ALTER TABLE "users" ALTER COLUMN "id" SET DEFAULT uuid_generate_v4();
 - 참고 자료
   - [postgres uuid를 id column으로 사용하기](https://velog.io/@song22861/postgres-uuid%EB%A5%BC-id-column%EC%9C%BC%EB%A1%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 
+<br>
+
+### ✨ TypeORM upsert()의 한계
+- 다중 컬럼 유니크 제약 조건이 걸린 컬럼들에 대한 ON CONFLICT 구문이 동작하지 않는다.
+- `upsert()`를 실행하면 `insert into users values() on conflict(col1, col2, ...) do update ...`가 실행된다.
+- 각 컬럼에 unique 제약 조건이 걸린 경우이거나, PK 기준으로만 되는 듯 하다.
+- PostgreSQL 쿼리 중에 on conflict on contraints
+
 ## 🔸 PostgreSQL
+
+
 
 ## 🔸 JavaScript
 ### ✨ `Number()`와 `parseInt()`의 차이
@@ -103,6 +113,8 @@ EXPOSE 5190
 CMD ["npm", "run", "start"]
 ```
 
+<br>
+
 ### ✨ `.dockerIgnore` 작성하기
 - `src`, `package.json`, `package-lock.json`, `.env`, `tsconfig.json`, `tsconfig.build.json` 을 제외하고 모두 .dockerignore에 넣어줘야 된다. 나머지는 프로덕션 앱 실행에는 필요없는 파일들이다.
 - 참고 자료
@@ -137,6 +149,8 @@ init.sql
 nest-cli.json
 README.md
 ```
+
+<br>
 
 ### ✨ 빌드 & 실행
 ```bash
@@ -216,6 +230,8 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 - 참고 자료
   - [sequlize에서 docker postgresql 연결오류(HostNotFoundError [SequelizeHostNotFoundError]: getaddrinfo ENOTFOUND docker-db)](https://jonyo.tistory.com/153)
   - [[Docker] Docker 컨테이너에서 호스트 머신의 로컬호스트에 접속하는 방법(host.docker.internal)](https://kimjingo.tistory.com/239)
+
+<br>
 
 # 2. Retrospective(with 4L)
 
