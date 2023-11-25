@@ -29,11 +29,25 @@ providers: [
 
 <br>
 
-## TypeORM
+## 🔸 TypeORM
+### ✨ 엔티티 id의 타입이 uuid일 때 자동 생성하기
+```ts
+import { v4 as uuid } from 'uuid';
 
-## PostgreSQL
+@PrimaryGeneratedColumn('uuid')
+id: string;
+```
+- TypeORM 데코레이터를 통해 위와 같이 설정해주면 `{ synchronize: true }` 옵션 설정 후 테이블 생성 시 아래와 같은 `PostgreSQL` 쿼리가 실행된다.
+```sql
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+ALTER TABLE "users" ALTER COLUMN "id" SET DEFAULT uuid_generate_v4();
+```
+- `PostgreSQL`의 `Extension`은 확장 플러그인과 같은 개념이다. 
+- `Extension` 목록 중 `uuid-ossp`에 `uuid_generate_v4()` 함수가 포함되어 있고, 해당 함수를 사용하기 위해서 `uuid_ossp` 활성화 해주는 쿼리가 `CREATE EXTENSION`이다.
 
-## JavaScript
+## 🔸 PostgreSQL
+
+## 🔸 JavaScript
 ### ✨ `Number()`와 `parseInt()`의 차이
 - 파라미터로 `null`을 넘겨줄 때
 ```js
@@ -49,7 +63,7 @@ parseInt(undefined); // NaN
 
 <br>
 
-## Docker
+## 🔸 Docker
 ### ✨ 빌드 스테이지와 실행 스테이지 나누기
 - 빌드 이미지와 실행 이미지를 나누는 것을 `Multi Stage Build`라고 한다.
 - 여러 스테이지에서 빌드하고 최종적으로 실행에 필요한 최소한의 파일만 포함시키기 위함이다.
