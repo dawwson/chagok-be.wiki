@@ -25,10 +25,6 @@ providers: [
 
 <br>
 
-###
-
-<br>
-
 ## 🔸 TypeORM
 ### ✨ 엔티티 id의 타입이 uuid일 때 자동 생성하기
 ```ts
@@ -44,6 +40,8 @@ ALTER TABLE "users" ALTER COLUMN "id" SET DEFAULT uuid_generate_v4();
 ```
 - `PostgreSQL`의 `Extension`은 확장 플러그인과 같은 개념이다. 
 - `Extension` 목록 중 `uuid-ossp`에 `uuid_generate_v4()` 함수가 포함되어 있고, 해당 함수를 사용하기 위해서 `uuid_ossp` 활성화 해주는 쿼리가 `CREATE EXTENSION`이다.
+- 참고 자료
+  - [postgres uuid를 id column으로 사용하기](https://velog.io/@song22861/postgres-uuid%EB%A5%BC-id-column%EC%9C%BC%EB%A1%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
 
 ## 🔸 PostgreSQL
 
