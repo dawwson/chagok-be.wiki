@@ -71,7 +71,7 @@ export class SetMonthlyBudgetRequestBody {
 
     <img width="373" alt="image" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/9474a1be-1b75-4d0c-a052-5f8d3fb55ac0">
 
-- `pg-mem`이란?
+- [`pg-mem`](https://www.npmjs.com/package/pg-mem)이란?
   - `PostgreSQL`을 모방하여 메모리에서 실행시킬 수 있는 애뮬레이션 라이브러리이다.
 - 적용 방법
   1. `E2E` 테스트에 사용할 최상위 모듈을 설정한다.(`AppModule`과 `imports`하는 요소들이 다르다.)
