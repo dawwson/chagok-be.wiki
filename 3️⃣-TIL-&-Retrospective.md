@@ -25,6 +25,39 @@ providers: [
 
 <br>
 
+### ✨ [jest did not exit one second after the test run has completed.] 에러 해결 방법
+- 데이터베이스 커넥션이 남아있거나 앱이 종료되지 않아서 발생하는 문제로 예상된다.
+- `afterAll()` 또는 `afterEach()`에서 app.close()를 해줘야 한다.(앱을 종료하면 데이터베이스 커넥션도 종료된다.)
+
+<br>
+
+### ✨ 중첩 객체를 DTO 클래스로 검증하기
+- 요청으로 넘어오는 리터럴 객체를 `NestJS`의 `Validation Pipe`로 검증할 때, 중첩 객체 또는 중첩 객체 배열을 검증할 수 있다.
+- `class-validator`에서 제공하는 `@ValidateNested()`와 `class-transformer`에서 제공하는 `@Type()`을 활용한다.
+```ts
+import { IsArray, IsNumber, IsPositive, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+
+export class BudgetByCategory {
+  @IsNumber()
+  categoryId: number;
+
+  @IsNumber()
+  @IsPositive()
+  amount: number;
+}
+
+export class SetMonthlyBudgetRequestBody {
+  // 배열인지 검증
+  @IsArray()
+  // 중첩 객체 또는 배열 검증(each: true -> 배열의 각 요소 모두 검증)
+  @ValidateNested({ each: true })
+  // 지정한 클래스 타입으로 변환(validation pipe - transform: true 옵션만으로 형변환 안 됨)
+  @Type(() => BudgetByCategory)
+  budgetsByCategory: BudgetByCategory[];
+}
+```
+
 ## 🔸 TypeORM
 ### ✨ 엔티티 id의 타입이 uuid일 때 자동 생성하기
 ```ts
@@ -45,15 +78,100 @@ ALTER TABLE "users" ALTER COLUMN "id" SET DEFAULT uuid_generate_v4();
 
 <br>
 
-### ✨ TypeORM upsert()의 한계
-- 다중 컬럼 유니크 제약 조건이 걸린 컬럼들에 대한 ON CONFLICT 구문이 동작하지 않는다.
+### ✨ upsert()의 한계
+- 다중 컬럼 유니크 제약 조건이 걸린 컬럼들에 대한 `ON CONFLICT` 구문이 동작하지 않는다.
 - `upsert()`를 실행하면 `insert into users values() on conflict(col1, col2, ...) do update ...`가 실행된다.
-- 각 컬럼에 unique 제약 조건이 걸린 경우이거나, PK 기준으로만 되는 듯 하다.
-- PostgreSQL 쿼리 중에 on conflict on contraints
+- 각 컬럼에 `unique` 제약 조건이 걸린 경우이거나, `PK` 기준으로만 되는 듯 하다.
+- 해결 방법
+  - 해결하고자 하는 것 : 다중 컬럼 유니크 제약 조건이 걸린 컬럼들 기준으로, 없으면 insert 있으면 update를 하고 싶다.
+  1. `find()` 후 없으면 `save()` 있으면 `update()`
+  2. `save()` 후 에러가 발생하면 예외처리 부분에서 `update()`
+  3. `PostgreSQL` 쿼리 중에 `on conflict on contraints [제약조건이름]` 이런식으로 작성할 수도 있는 것 같은데,,, 이건 되는지 확인해봐야겠다. [[참고]](https://mine-it-record.tistory.com/342)
+
+<br>
+
+### ✨ remove()와 delete()의 차이
+- `remove()`는 엔티티로 삭제한다.
+- `delete()`는 조건으로 삭제한다.
+
+<br>
+
+### ✨ SubQuery 작성하기
+- 원본 쿼리
+```sql
+SELECT
+    "category_ratios"."categoryId" AS "categoryId",
+    AVG(ratio) AS "avgPercentage"
+FROM (
+    SELECT
+        "b"."year" AS "year",
+        "b"."month" AS "month",
+        "bc"."category_id" AS "categoryId",
+        AVG("bc"."amount" * 100 / "b"."total_amount") AS "ratio"
+    FROM
+        "budgets" "b"
+        INNER JOIN "budget_category" "bc" ON ("bc"."budget_id" = "b"."id") AND ("b"."id" = "bc"."budget_id")
+    WHERE
+        "b"."user_id" = '988028bb-8368-4bf0-b702-c3a9ca078ebe'
+        AND TO_DATE("b"."year" || '-' || "b"."month", 'YYYY-MM') >= TO_DATE('2023-03', 'YYYY-MM') - INTERVAL '6 months'
+        AND TO_DATE(year || '-' || month, 'YYYY-MM') < TO_DATE('2023-03', 'YYYY-MM')
+    GROUP BY
+        "b"."year",
+        "b"."month",
+        "bc"."category_id"
+    ) "category_ratios"
+GROUP BY
+    "category_ratios"."categoryId";
+```
+
+<br>
+
+- TypeORM QueryBuilder 사용하여 SubQuery 만들기
+  - query builder를 from()의 콜백함수 파라미터로 전달한다. 
+  - from()의 두번째 파라미터는 SubQuery 결과의 별칭이다.
+```ts
+this.dataSource
+  .createQueryBuilder()
+  .select('"category_ratios"."categoryId"', 'categoryId')
+  .addSelect('AVG("category_ratios"."ratio")', 'avgRatio')
+  .from((qb) => {
+    return qb
+      .select('b.year', 'year')
+      .addSelect('b.month', 'month')
+      .addSelect('bc.categoryId', 'categoryId')
+      .addSelect('AVG(bc.amount * 100 / b.totalAmount)', 'ratio')
+      .from(Budget, 'b')
+      .innerJoin('b.budgetCategories', 'bc', 'b.id = bc.budgetId')
+      .where(`b.userId = '${userId}'`)
+      .andWhere(
+        `TO_DATE(b.year || '-' || b.month, 'YYYY-MM') >= TO_DATE('${year}-${month}', 'YYYY-MM') - interval '6 months'`,
+      )
+      .andWhere(
+        `TO_DATE(year || '-' || month, 'YYYY-MM') < TO_DATE('${year}-${month}', 'YYYY-MM')`,
+      )
+      .groupBy('b.year')
+      .addGroupBy('b.month')
+      .addGroupBy('bc.categoryId');
+  }, 'category_ratios')
+  .groupBy('"category_ratios"."categoryId"')
+  .getRawMany();
+```
+
+<br>
+
+### ✨ TypeORM + PostgreSQL 타임존
+- 데이터가 생성, 수정, 삭제될 때는 PostgreSQL에 설정된 타임존 기준으로 데이터가 들어간다.
+- 데이터를 조회할 때는 UTC로 반환된다.
+- Node, TypeORM, PostgreSQL, Docker의 타임존 관련 변수를 모두 변경해봤는데 결과가 위와 동일했다.
+- 만약 예를 들어, 데이터를 한국 시간 기준으로 반환해달라는 요구사항이 생긴다면 날짜/시간 관련 라이브러리(day.js, js-joda 등)를 사용해서 데이터를 응답하기 전에 변환해줘야 할 것 같다.
+  - 참고 자료
+    - 
 
 ## 🔸 PostgreSQL
+### ✨ INNER JOIN vs LEFT JOIN
+- 
 
-
+<br>
 
 ## 🔸 JavaScript
 ### ✨ `Number()`와 `parseInt()`의 차이
