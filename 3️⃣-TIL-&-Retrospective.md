@@ -126,12 +126,18 @@ README.md
 ```
 
 ### ✨ 빌드 & 실행
-#### 빌드
 ```bash
 docker build --platform linux/amd64 -t [이미지 이름] [Dockerfile 경로]
 ```
-- 옵션
-    - ddd
+- 빌드 옵션
+  - `--platform linux/amd64` : `AMD64` 아키텍처로 빌드
+    - 빌드 환경이 `ARM`이고(e.g. `M1 Mac`), 이미지를 실행하는 `AWS EC2` 인스턴스 환경이 `x86`이면 서로 호환되지 않아 `Docker` 이미지가 실행되지 않는다.
+    - `AWS` 프리티어 기준으로 `x86`만 무료로 쓸 수 있고, `ARM`은 과금된다.
+    - `Docker` 이미지를 두 `CPU` 아키텍처에서 호환되도록 빌드하려면 `AMD 64`로 지정하면 된다.
+    - 다중 플랫폼 지원을 위해 한 번에 여러 플랫폼으로 빌드하려면 `buildx`를 활용할 수도 있다. [[참고]](https://80000coding.oopy.io/54dc871d-30c9-46cb-b609-2e8831541b5e)
+  - 참고 자료
+    - [[Docker] 이미지 플랫폼 관련 에러(The requested image's platform (linux/arm64/v8) does not match the detected host platform (linux/amd64) ...)](https://sas-study.tistory.com/425)
+    - [이제는 개발자도 CPU 아키텍처를 구분해야 합니다.](https://velog.io/@480/%EC%9D%B4%EC%A0%9C%EB%8A%94-%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%8F%84-CPU-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EA%B5%AC%EB%B6%84%ED%95%B4%EC%95%BC-%ED%95%A9%EB%8B%88%EB%8B%A4)
 
 
 <br>
