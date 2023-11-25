@@ -25,13 +25,13 @@ providers: [
 
 <br>
 
-### ✨ [jest did not exit one second after the test run has completed.] 에러 해결 방법
+### ✨ `jest did not exit one second after the test run has completed.` 에러 해결 방법
 - 데이터베이스 커넥션이 남아있거나 앱이 종료되지 않아서 발생하는 문제로 예상된다.
 - `afterAll()` 또는 `afterEach()`에서 app.close()를 해줘야 한다.(앱을 종료하면 데이터베이스 커넥션도 종료된다.)
 
 <br>
 
-### ✨ 중첩 객체를 DTO 클래스로 검증하기
+### ✨ 중첩 객체를 `DTO` 클래스로 검증하기
 - 요청으로 넘어오는 리터럴 객체를 `NestJS`의 `Validation Pipe`로 검증할 때, 중첩 객체 또는 중첩 객체 배열을 검증할 수 있다.
 - `class-validator`에서 제공하는 `@ValidateNested()`와 `class-transformer`에서 제공하는 `@Type()`을 활용한다.
 ```ts
@@ -257,7 +257,7 @@ export class SetMonthlyBudgetRequestBody {
 <br>
 
 ## 🔸 TypeORM
-### ✨ 엔티티 id의 타입이 `uuid`일 때 자동 생성하기
+### ✨ 엔티티 `id`의 타입이 `uuid`일 때 자동 생성하기
 ```ts
 import { v4 as uuid } from 'uuid';
 
@@ -324,9 +324,9 @@ GROUP BY
 
 <br>
 
-- TypeORM QueryBuilder 사용하여 SubQuery 만들기
-  - query builder를 from()의 콜백함수 파라미터로 전달한다. 
-  - from()의 두번째 파라미터는 SubQuery 결과의 별칭이다.
+- `TypeORM`의 `QueryBuilder` 사용하여 `SubQuery` 만들기
+  - `QueryBuilder`를 `from()`의 콜백함수 파라미터로 전달한다. 
+  - `from()`의 두번째 파라미터는 `SubQuery` 결과의 별칭이다.
 ```ts
 this.dataSource
   .createQueryBuilder()
@@ -357,7 +357,7 @@ this.dataSource
 
 <br>
 
-### ✨ TypeORM + PostgreSQL 타임존
+### ✨ `TypeORM` + `PostgreSQL` 타임존
 - 데이터가 생성, 수정, 삭제될 때는 PostgreSQL에 설정된 타임존 기준으로 데이터가 들어간다.
 - 데이터를 조회할 때는 UTC로 반환된다.
 - `Node`, `TypeORM`, `PostgreSQL`, `Docker`의 타임존 관련 변수를 모두 변경해봤는데 결과가 위와 동일했다.
@@ -564,9 +564,9 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 <br>
 
 ## 🔸 AWS
-### ✨ EC2, RDS 프리티어 혜택 정리
-### ✨ EC2 환경 설정 방법
-### ✨ RDS 환경 설정 방법
+### ✨ `EC2`, `RDS` 프리티어 혜택 정리
+### ✨ `EC2` 환경 설정 방법
+### ✨ `RDS` 환경 설정 방법
 
 # 2. Retrospective(with 4L)
 
