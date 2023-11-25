@@ -154,6 +154,8 @@ docker run [실행 옵션] [이미지이름]
 - 참고 자료
   - [[Docker] 도커 파일의 EXPOSE와 "docker run -p" 명령의 차이점](https://hbase.tistory.com/98)
 
+<br>
+
 ### ✨ 생각해봐야 할 것
 - 프로덕션 환경에서 환경 변수 파일`.env`이 컨테이너 안에 들어있는게 보안상 괜찮을까?
   - `GPT` 피셜로는 테스트나 로컬 개발 환경이 아니라면 `.env` 파일 말고 다르게 관리하는 게 좋다고 한다.
@@ -163,6 +165,45 @@ docker run [실행 옵션] [이미지이름]
   3. `Kubernetes` 또는 `Docker Swarm`과 같은 오케스트레이션 도구를 사용하는 경우 `ConfigMap` 또는 `Secrets`를 활용한다.
 
 <br>
+
+### ✨ Docker Hub에 이미지 올리기
+1. Docker Hub 홈페이지에서 로그인 후, create repository 를 통해 이미지를 업로드할 repoistory를 만든다.
+2. 터미널에서 해당 Docker Hub 계정에 로그인 한다.
+```bash
+# 아래 방법 중 하나로 로그인(로컬에 인증정보 저장됨)
+# 1. 액세스 토큰으로 로그인
+docker login -u {accessToken}
+# 2. 비밀번호로 로그인
+docker login
+> username: 
+> password: 
+
+# 로그아웃(로컬에 저장된 인증 정보 삭제됨)
+docker logout 
+```
+3. 이미지 업로드
+```bash
+docker push [도커허브 유저네임]/[도커허브 레파지토리 이름]:태그
+```
+- 빌드 할 때 이미지 이름을 `[도커허브 유저네임]/[도커허브 레파지토리 이름]:태그`로 지정해주는 게 편하다.
+
+<br>
+
+### ✨ Docker로 앱 빌드 후 다른 컨테이너 접근 안 될 때(로컬 개발 환경)
+```bash
+Error: connect ECONNREFUSED 127.0.0.1:5432
+```
+- 로컬 개발 환경에서 데이터베이스를 `docker-container`로 실행 중이고, Docker로 앱 빌드 후 실행 시 데이터베이스 커넥션 연결이 안 될 때 위와 같은 에러가 발생한다.
+- 원인
+  - Docker는 실행 환경을 격리시키기 때문에 앱이 실행 중인 컨테이너의 호스트, 데이터베이스가 실행 중인 컨테이너의 호스트가 다르다.
+  - 앱 빌드할 때 데이터베이스의 호스트를 `localhost`로 지정했다면 앱 실행 환경의 로컬 호스트에는 데이터베이스가 실행되지 않으므로 커넥션 에러가 발생한다.
+- 해결 방법
+  - `localhost`가 아니라 `host.docker.internal`로 지정해준다.
+  - 이렇게 하면 컨테이너에서 호스트 머신의 `localhost`에 접근할 수 있다.
+  - `Docker Compose`를 사용하면 따로 설정해주지 않아도 컨테이너끼리 연결되지만, 프로덕션에서는 데이터베이스를 같은 네트워크에 두지 않기 때문에 테스트 할 때만 이용해 볼 수 있을 것 같다.
+- 참고 자료
+  - [sequlize에서 docker postgresql 연결오류(HostNotFoundError [SequelizeHostNotFoundError]: getaddrinfo ENOTFOUND docker-db)](https://jonyo.tistory.com/153)
+  - [[Docker] Docker 컨테이너에서 호스트 머신의 로컬호스트에 접속하는 방법(host.docker.internal)](https://kimjingo.tistory.com/239)
 
 # 2. Retrospective(with 4L)
 
