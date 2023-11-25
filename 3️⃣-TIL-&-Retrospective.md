@@ -104,8 +104,6 @@ export class SetMonthlyBudgetRequestBody {
   export class InMemoryTestingModule {}
   ```
 
-<br>
-
   2. 데이터베이스에 대한 설정을 해준다. `TypeOrmModule`의 `{ synchronize: true }` 옵션을 통해 테이블이 생성될 때 수행되는 쿼리를 정의한다.
   ```ts
   import { newDb, IMemoryDb, DataType } from 'pg-mem';
@@ -145,8 +143,6 @@ export class SetMonthlyBudgetRequestBody {
   };
   ```
 
-<br>
-
   3. `InMemoryTestingModule`에서 `imports`를 통해 프로바이더로 등록된 `DataSource`에 대한 설정을 해준다. 
     - 이때 `Host`, `Port`, `Username`, `Password`, `Database` 이름은 필요하지 않다.👍 
     - 다만 나머지는 `AppModule`에서와 동일하게 설정해줘야 한다. 
@@ -181,8 +177,6 @@ export class SetMonthlyBudgetRequestBody {
   };
   ```
 
-<br>
-
   4. 3에서 만든 `DataSource`로 테스트에 필요한 데이터를 생성한다.
   ```ts
   import { DataSource, Repository } from 'typeorm';
@@ -203,8 +197,6 @@ export class SetMonthlyBudgetRequestBody {
     await expenseRepo.save(testExpenses);
   };
   ```
-
-<br>
 
   5. 테스트 파일에서 불러온다.
     - `pg-mem`에서 제공하는 백업 기능을 사용하여 매 테스트 종료 후 다른 테스트 케이스에 영향을 주지 않도록 테스트 데이터를 생성한 시점으로 롤백한다.
@@ -249,11 +241,9 @@ export class SetMonthlyBudgetRequestBody {
   });
   ```
 
-<br>
-
 - 실행 결과
   - `{ logging: true }` 옵션을 통해 실행된 쿼리를 로그로 확인할 수 있었고, 앱을 실행할 때와 동일하게 자동으로 테이블이 생성되고 지정한 테스트 데이터도 생성된다.
-https://github.com/dawwson/budget-keeper-be/assets/45624238/1b6e5d70-8f96-4e21-841a-be6e21dc55ac
+    ![무제](https://github.com/dawwson/budget-keeper-be/assets/45624238/161a9acd-d22f-4667-923d-323aae2fb463)
 
 - 장점
   - 실제 데이터베이스로 테스트 했을 때와의 테스트 실행 시간은 비교해보지 못했지만 19개의 테스트 케이스가 8초 이내로 실행되어 체감 속도가 느리지 않다는 것을 알 수 있었다.
