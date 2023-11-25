@@ -58,6 +58,13 @@ export class SetMonthlyBudgetRequestBody {
 }
 ```
 
+<br>
+
+### ✨ in-memory 데이터베이스로 테스트 코드 작성하기(with pg-mem)
+
+
+<br>
+
 ## 🔸 TypeORM
 ### ✨ 엔티티 id의 타입이 uuid일 때 자동 생성하기
 ```ts
@@ -166,6 +173,8 @@ this.dataSource
 - 만약 예를 들어, 데이터를 한국 시간 기준으로 반환해달라는 요구사항이 생긴다면 날짜/시간 관련 라이브러리(`day.js`, `js-joda` 등)를 사용해서 데이터를 응답하기 전에 변환해줘야 할 것 같다.
   - 참고 자료
     - [js-joda 로 TypeORM Date 타입 대체하기 (with NestJS)](https://jojoldu.tistory.com/600)
+
+<br>
 
 ## 🔸 PostgreSQL
 ### ✨ INNER JOIN vs LEFT JOIN
