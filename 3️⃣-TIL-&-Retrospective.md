@@ -60,7 +60,7 @@ export class SetMonthlyBudgetRequestBody {
 
 <br>
 
-### ✨ in-memory 데이터베이스로 테스트 코드 작성하기(with pg-mem)
+### ✨ `in-memory` 데이터베이스로 테스트 코드 작성하기(with `pg-mem`)
 - 문제 상황
   - `E2E` 테스트를 하면서 실제 데이터베이스와 연결하여 진행하였는데, 테스트 종료 후에 새롭게 저장되고 변경된 데이터를 초기화 시켜주는 작업을 해줘야 했다.
   - 하지만 테스트 끝나고 다시 개발해야 되는데, 기껏 만들어 놓은 다양한 데이터들이 테스트 종료 후에 모두 사라져서 새롭게 `seeding` 해줘야 하는 것이 불편했다.
@@ -248,7 +248,7 @@ export class SetMonthlyBudgetRequestBody {
 
 - 장점
   - 실제 데이터베이스로 테스트 했을 때와의 테스트 실행 시간은 비교해보지 못했지만 19개의 테스트 케이스가 8초 이내로 실행되어 체감 속도가 느리지 않다는 것을 알 수 있었다.
-  - 테스트 데이터 `seed`와 테스트 종료 후 `rollback`하는 과정이 단순하여 매우 편했다.
+  - 테스트 데이터 `seed`와 테스트 종료 후 `rollback`하는 과정이 단순하여 매우매우매우 편했다.
   - 로컬 개발 환경 데이터베이스에 영향을 주지 않고, 테스트 종료 후 모든 데이터와 커넥션이 초기화 되어 매우 편했다!
 - 단점
   - `join` 후 조회 결과를 엔티티가 아니라 raw 값으로 결과를 받아오는 쿼리에 대해서 특정 컬럼 값이 `null`로 나오는 현상이 발생했다. 
@@ -276,7 +276,7 @@ ALTER TABLE "users" ALTER COLUMN "id" SET DEFAULT uuid_generate_v4();
 
 <br>
 
-### ✨ upsert()의 한계
+### ✨ `upsert()`의 한계
 - 다중 컬럼 유니크 제약 조건이 걸린 컬럼들에 대한 `ON CONFLICT` 구문이 동작하지 않는다.
 - `upsert()`를 실행하면 `insert into users values() on conflict(col1, col2, ...) do update ...`가 실행된다.
 - 각 컬럼에 `unique` 제약 조건이 걸린 경우이거나, `PK` 기준으로만 되는 듯 하다.
@@ -288,13 +288,13 @@ ALTER TABLE "users" ALTER COLUMN "id" SET DEFAULT uuid_generate_v4();
 
 <br>
 
-### ✨ remove()와 delete()의 차이
+### ✨ `remove()`와 `delete()`의 차이
 - `remove()`는 엔티티로 삭제한다.
 - `delete()`는 조건으로 삭제한다.
 
 <br>
 
-### ✨ SubQuery 작성하기
+### ✨ `TypeORM`으로 `SubQuery` 사용하기
 - 원본 쿼리
 ```sql
 SELECT
@@ -368,8 +368,20 @@ this.dataSource
 <br>
 
 ## 🔸 PostgreSQL
-### ✨ INNER JOIN vs LEFT JOIN
-- 
+### ✨ `INNER JOIN` vs `LEFT JOIN`
+- `INNER JOIN`
+  - 두 테이블 간에 일치하는 행만 선택한다.
+  - 한 쪽 테이블에는 해당하는 값이 있지만 다른 쪽 테이블에는 일치하는 값이 없으면 그 행은 결과에서 제외된다.
+- `LEFT JOIN`
+  - 왼쪽 테이블의 모든 행과 오른쪽 테이블의 일치하는 행을 선택한다.
+  - 오른쪽 테이블에 일치하는 값이 없는 경우에도 왼쪽 테이블의 모든 행이 결과에 포함된다.
+  - 오른쪽 테이블의 일치하지 않는 열은 `NULL`로 표시된다.
+- 어느 쪽을 기준으로 조인해야 할까?
+  - 일반적으로 INNER JOIN은 두 테이블 간 교집합을 구하는 연산이므로 결과가 적은 테이블 기준으로 하는 것이 더 빠를 수 있다. 어느 쪽을 기준으로 하든 결과는 같다.
+  - LEFT JOIN은 쿼리 의도에 따라 달라질 수 있다. 다만 결과에 NULL이 포함될 수 있으므로 되도록 외래키에 NULL을 허용하지 않도록 설계하여 LEFT JOIN을 피하는 것이 좋다.
+- 참고 자료
+  - GPT
+  - [SQL 성능을 높이는 5가지 방법](https://dataonair.or.kr/db-tech-reference/d-lounge/expert-column/?mod=document&uid=53567)
 
 <br>
 
@@ -510,7 +522,7 @@ docker run [실행 옵션] [이미지이름]
 
 <br>
 
-### ✨ Docker Hub에 이미지 올리기
+### ✨ `Docker Hub`에 이미지 올리기
 1. Docker Hub 홈페이지에서 로그인 후, create repository 를 통해 이미지를 업로드할 repoistory를 만든다.
 2. 터미널에서 해당 Docker Hub 계정에 로그인 한다.
 ```bash
@@ -533,7 +545,7 @@ docker push [도커허브 유저네임]/[도커허브 레파지토리 이름]:�
 
 <br>
 
-### ✨ Docker로 앱 빌드 후 다른 컨테이너 접근 안 될 때(로컬 개발 환경)
+### ✨ `Docker`로 앱 빌드 후 다른 컨테이너 접근 안 될 때 해결 방법
 ```bash
 Error: connect ECONNREFUSED 127.0.0.1:5432
 ```
@@ -550,6 +562,11 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
   - [[Docker] Docker 컨테이너에서 호스트 머신의 로컬호스트에 접속하는 방법(host.docker.internal)](https://kimjingo.tistory.com/239)
 
 <br>
+
+## 🔸 AWS
+### ✨ EC2, RDS 프리티어 혜택 정리
+### ✨ EC2 환경 설정 방법
+### ✨ RDS 환경 설정 방법
 
 # 2. Retrospective(with 4L)
 
