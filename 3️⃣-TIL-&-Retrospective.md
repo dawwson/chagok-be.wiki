@@ -59,6 +59,7 @@ parseInt(undefined); // NaN
 - 참고 자료
   - [Dockerfile Multi Stage](https://malwareanalysis.tistory.com/417)
   - [Docker multi-stage build를 통해 이미지 경량화하기](https://www.hahwul.com/2020/10/07/docker-multistage-build-for-optimazation/)
+  - [CI(Continous Integration) 환경을 위한 npm ci command](https://trustyoo86.github.io/npm/2018/03/28/npm-ci-command.html)
 - **`Multi Stage`로 작성한 `Dockerfile`**
 ```dockerfile
 # --빌드 스테이지--
@@ -127,7 +128,7 @@ README.md
 
 ### ✨ 빌드 & 실행
 ```bash
-docker build --platform linux/amd64 -t [이미지 이름] [Dockerfile 경로]
+docker build [빌드 옵션] -t [이미지 이름] [Dockerfile 경로]
 ```
 - 빌드 옵션
   - `--platform linux/amd64` : `AMD64` 아키텍처로 빌드
@@ -139,6 +140,27 @@ docker build --platform linux/amd64 -t [이미지 이름] [Dockerfile 경로]
     - [[Docker] 이미지 플랫폼 관련 에러(The requested image's platform (linux/arm64/v8) does not match the detected host platform (linux/amd64) ...)](https://sas-study.tistory.com/425)
     - [이제는 개발자도 CPU 아키텍처를 구분해야 합니다.](https://velog.io/@480/%EC%9D%B4%EC%A0%9C%EB%8A%94-%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%8F%84-CPU-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A5%BC-%EA%B5%AC%EB%B6%84%ED%95%B4%EC%95%BC-%ED%95%A9%EB%8B%88%EB%8B%A4)
 
+<br>
+
+```bash
+docker run [실행 옵션] [이미지이름]
+```
+- 실행 옵션
+  - `--name` : 컨테이너 이름 지정
+  - `-p` : 포트 바인딩
+    - 호스트 머신 포트 : 컨테이너 포트
+    - `Dockerfile`의 `EXPOSE`로 지정해준 포트를 바인딩하면 된다.
+  - `-d` : 백그라운드 실행
+- 참고 자료
+  - [[Docker] 도커 파일의 EXPOSE와 "docker run -p" 명령의 차이점](https://hbase.tistory.com/98)
+
+### ✨ 생각해봐야 할 것
+- 프로덕션 환경에서 환경 변수 파일`.env`이 컨테이너 안에 들어있는게 보안상 괜찮을까?
+  - `GPT` 피셜로는 테스트나 로컬 개발 환경이 아니라면 `.env` 파일 말고 다르게 관리하는 게 좋다고 한다.
+- `GPT` 피셜 대안
+  1. `Docker Compose`의 `env_file` 옵션을 사용하여 `.env` 파일을 컨테이너에 전달한다.
+  2. `EC2` 인스턴스의 환경 변수 또는 `Docker Compose` 파일의 `environment` 섹션을 사용하여 환경 변수를 직접 설정한다.
+  3. `Kubernetes` 또는 `Docker Swarm`과 같은 오케스트레이션 도구를 사용하는 경우 `ConfigMap` 또는 `Secrets`를 활용한다.
 
 <br>
 
