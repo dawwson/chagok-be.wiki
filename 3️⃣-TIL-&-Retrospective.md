@@ -104,6 +104,8 @@ export class SetMonthlyBudgetRequestBody {
   export class InMemoryTestingModule {}
   ```
 
+<br>
+
   2. 데이터베이스에 대한 설정을 해준다. `TypeOrmModule`의 `{ synchronize: true }` 옵션을 통해 테이블이 생성될 때 수행되는 쿼리를 정의한다.
   ```ts
   import { newDb, IMemoryDb, DataType } from 'pg-mem';
@@ -143,7 +145,12 @@ export class SetMonthlyBudgetRequestBody {
   };
   ```
 
-  3. `InMemoryTestingModule`에서 `imports`를 통해 프로바이더로 등록된 `DataSource`에 대한 설정을 해준다. 이때 Host, Port, Username, Password, Database 이름은 필요하지 않다.👍 다만 나머지는 AppModule에서와 동일하게 설정해줘야 한다. 마찬가지로 `{ synchronize: true }` 옵션을 설정하면 엔티티를 기반으로 데이터베이스가 생성된다.
+<br>
+
+  3. `InMemoryTestingModule`에서 `imports`를 통해 프로바이더로 등록된 `DataSource`에 대한 설정을 해준다. 
+    - 이때 Host, Port, Username, Password, Database 이름은 필요하지 않다.👍 
+    - 다만 나머지는 AppModule에서와 동일하게 설정해줘야 한다. 
+    - 마찬가지로 `{ synchronize: true }` 옵션을 설정하면 엔티티를 기반으로 데이터베이스가 생성된다.
   ```ts
   import { IMemoryDb } from 'pg-mem';
   import { DataSource } from 'typeorm';
@@ -174,6 +181,88 @@ export class SetMonthlyBudgetRequestBody {
   };
   ```
 
+<br>
+
+  4. 3에서 만든 DataSource로 테스트에 필요한 데이터를 생성한다.
+  ```ts
+  import { DataSource, Repository } from 'typeorm';
+
+  import { User } from '../../src/entity/user.entity';
+  import { Category } from '../../src/entity/category.entity';
+  import { Expense } from '../../src/entity/expense.entity';
+
+  import { testCategories, testExpenses, testUsers } from './test-data';
+
+  export const setupTestData = async (datasource: DataSource) => {
+    const userRepo: Repository<User> = await datasource.getRepository(User);
+    const categoryRepo: Repository<Category> = await datasource.getRepository(Category);
+    const expenseRepo: Repository<Expense> = await datasource.getRepository(Expense);
+
+    await userRepo.save(userRepo.create(testUsers));
+    await categoryRepo.save(testCategories);
+    await expenseRepo.save(testExpenses);
+  };
+  ```
+
+<br>
+
+  5. 테스트 파일에서 불러온다.
+    - `pg-mem`에서 제공하는 백업 기능을 사용하여 매 테스트 종료 후 다른 테스트 케이스에 영향을 주지 않도록 테스트 데이터를 생성한 시점으로 롤백한다.
+  ```ts
+  describe('/auth (POST)', () => {
+    let app: INestApplication;
+    let dataSource: DataSource;
+    let memoryDb: IMemoryDb;
+    let backup: IBackup;
+
+    beforeAll(async () => {
+      // 1. DB 설정
+      memoryDb = setupMemoryDb();
+      // 2. 연결 설정된 dataSource를 가져옴
+      dataSource = await initializeDataSource(memoryDb);
+      // 3. 테스트에 필요한 데이터 생성
+      await setupTestData(dataSource);
+
+      const moduleFixture: TestingModule = await Test.createTestingModule({
+        imports: [InMemoryTestingModule],
+      })
+        .overrideProvider(DataSource)
+        .useValue(dataSource)
+        .compile();
+
+      app = moduleFixture.createNestApplication();
+      await app.init();
+
+      // NOTE: datasource initialize 한 시점의 데이터를 백업합니다.
+      backup = memoryDb.backup();
+    });
+
+    afterEach(async () => {
+      // NOTE: 매 테스트 종료 후 백업한 데이터로 ROLLBACK 합니다.
+      backup.restore();
+    });
+
+    afterAll(async () => {
+      // NOTE: 모든 테스트 종료 후 앱을 종료합니다.(+ connection closed)
+      await app.close();
+    });
+  });
+  ```
+
+<br>
+
+- 실행 결과
+  - { logging: true } 옵션을 통해 실행된 쿼리를 로그로 확인할 수 있었고, 앱을 실행할 때와 동일하게 자동으로 테이블이 생성되고 지정한 테스트 데이터도 생성된다.
+https://github.com/dawwson/budget-keeper-be/assets/45624238/1b6e5d70-8f96-4e21-841a-be6e21dc55ac
+
+- 장점
+  - 실제 PostgreSQL로 테스트 했을 때와의 테스트 실행 시간은 비교해보지 못했지만 19개의 테스트 케이스가 8초 이내로 실행되어 체감 속도가 느리지 않다는 것을 알 수 있었다.
+  - 테스트 데이터 seed와 테스트 종료 후 rollback하는 과정이 단순하여 매우 편했다.
+  - 로컬 개발 환경 데이터베이스에 영향을 주지 않고, 테스트 종료 후 모든 데이터와 커넥션이 초기화 되어 매우 편했다!
+- 단점
+  - join 후 조회 결과를 엔티티가 아니라 raw 값으로 결과를 받아오는 쿼리에 대해서 특정 컬럼 값이 null로 나오는 현상이 발생했다. 
+  - 실제 데이터베이스 연결 후 API 요청 테스트에서는 발생하지 않는 현상이라 조금 더 확인이 필요한 부분이다.(내가 테스트 코드 또는 비즈니스 로직을 잘못 작성한 것인지, pg-mem의 문제인지 아직 잘 모르겠다.)
+  - 직접 요청을 날려서 잘 동작하는 것은 확인하였으므로 해당 부분만 주석 처리 후 테스트 통과될 수 있도록 조치해두었다.
 <br>
 
 ## 🔸 TypeORM
