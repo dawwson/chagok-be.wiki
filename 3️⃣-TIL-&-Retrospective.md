@@ -1,6 +1,6 @@
-# ✨ TIL
-## NestJS
-### 🔸 요청으로 들어오는 값을 `DTO` 클래스로 형변환 시키는 방법
+# 1. TIL
+## 🔸 NestJS
+### ✨ 요청으로 들어오는 값을 `DTO` 클래스로 형변환 시키는 방법
 - `REST API`를 만들 때 보통 `JSON` 포맷을 사용하여 데이터를 전송한다. 이때 요청으로 들어오는 `JSON`은 자바스크립트 리터럴 객체이지, 클래스의 인스턴스가 아니다.
 - 이 값을 가공하거나 추가하는 등의 비즈니스 로직이 수반되는데, 리터럴 객체인 경우 받은 값을 가공하는 로직을 별도의 함수에서 처리해야 한다.
 - 하지만 리터럴 객체를 클래스로 변환한다면 값을 가공하는 로직을 클래스 내부의 함수로 만들 수 있으므로 상태와 행위가 한 곳에 있는 응집력 높은 코드를 작성할 수 있다.
@@ -34,7 +34,7 @@ providers: [
 ## PostgreSQL
 
 ## JavaScript
-### 🔸 `Number()`와 `parseInt()`의 차이
+### ✨ `Number()`와 `parseInt()`의 차이
 - 파라미터로 `null`을 넘겨줄 때
 ```js
 Number(null);  // 0
@@ -50,7 +50,7 @@ parseInt(undefined); // NaN
 <br>
 
 ## Docker
-### 🔸 빌드 스테이지와 실행 스테이지 나누기
+### ✨ 빌드 스테이지와 실행 스테이지 나누기
 - 빌드 이미지와 실행 이미지를 나누는 것을 `Multi Stage Build`라고 한다.
 - 여러 스테이지에서 빌드하고 최종적으로 실행에 필요한 최소한의 파일만 포함시키기 위함이다.
 - 빌드 스테이지에서는 빌드에 필요한 도구와 의존성을 포함하고, 실행 스테이지에서는 최소한의 파일만 갖는 이미지를 실행하여 깔끔하게 컨테이너를 관리할 수 있다.
@@ -90,7 +90,7 @@ EXPOSE 5190
 CMD ["npm", "run", "start"]
 ```
 
-### 🔸 `.dockerIgnore` 작성하기
+### ✨ `.dockerIgnore` 작성하기
 - `src`, `package.json`, `package-lock.json`, `.env`, `tsconfig.json`, `tsconfig.build.json` 을 제외하고 모두 .dockerignore에 넣어줘야 된다. 나머지는 프로덕션 앱 실행에는 필요없는 파일들이다.
 - 참고 자료
   - [참고 깃허브](https://github.com/Saluki/nestjs-template/blob/master/.dockerignore)
@@ -125,17 +125,18 @@ nest-cli.json
 README.md
 ```
 
-### 🔸 빌드 & 실행
-- 빌드
+### ✨ 빌드 & 실행
+#### 빌드
 ```bash
 docker build --platform linux/amd64 -t [이미지 이름] [Dockerfile 경로]
 ```
-  - ddd
+- 옵션
+    - ddd
 
 
 <br>
 
-# ✨ Retrospective(with 4L)
+# 2. Retrospective(with 4L)
 
 
 ## 2023.11.25
