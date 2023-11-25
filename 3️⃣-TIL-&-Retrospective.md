@@ -64,17 +64,46 @@ export class SetMonthlyBudgetRequestBody {
 - 문제 상황
   - E2E 테스트를 하면서 실제 데이터베이스와 연결하여 진행하였는데, 테스트 종료 후에 새롭게 저장되고 변경된 데이터를 초기화 시켜주는 작업을 해줘야 했다.
   - 하지만 테스트 끝나고 다시 개발해야 되는데, 기껏 만들어 놓은 다양한 데이터들이 테스트 종료 후에 모두 사라져서 새롭게 seeding 해줘야 하는 것이 불편했다.
-  - 이 문제는 다른 별도의 데이터베이스를 만들면 해결되긴 한다. 다른 문제가 하나 더 있다면 테스트 속도이다. 매 테스트 케이스마다 데이터를 날리고, 다시 주입하고, ... 테스트 케이스가 늘어날수록 테스트 시간이 늘어난다.
-  - 데이터베이스를 연결하지 않고 모킹을 사용해서 테스트를 해보는 방안도 고민해보았으나, 테스트할 때 모킹을 남용하면 안 된다는 글을 접하게 됐다. 결국 테스트만 통과하는 코드가 될 수 있기 때문이다. [[참고1]](https://medium.com/@chanhyeonglee/mock-%EA%B0%9D%EC%B2%B4-%EB%82%A8%EC%9A%A9%EC%9D%80-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C%EB%A5%BC-%EB%A7%9D%EC%B9%9C%EB%8B%A4-f38129e5d40a) [[참고2]](https://blog.outsider.ne.kr/1275)
+  - 이 문제는 다른 별도의 데이터베이스를 만들면 해결되긴 한다. 다른 문제가 하나 더 있다면 **테스트 속도**이다. 매 테스트 케이스마다 데이터를 날리고, 다시 주입하고, ... 테스트 케이스가 늘어날수록 테스트 시간이 늘어난다.
+  - 데이터베이스를 연결하지 않고 모킹을 사용해서 테스트를 해보는 방안도 고민해보았으나, 테스트할 때 **모킹을 남용하면 안 된다**는 글을 접하게 됐다. 결국 테스트만 통과하는 코드가 될 수 있기 때문이다. [[참고1]](https://medium.com/@chanhyeonglee/mock-%EA%B0%9D%EC%B2%B4-%EB%82%A8%EC%9A%A9%EC%9D%80-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C%EB%A5%BC-%EB%A7%9D%EC%B9%9C%EB%8B%A4-f38129e5d40a) [[참고2]](https://blog.outsider.ne.kr/1275)
   - 실제 데이터베이스에 접근하지 않으면서, 데이터베이스 모킹을 사용하지 않고, 데이터베이스에 실제로 데이터가 CRUD 되는지 확인할 수 있는 방법이 어떤 게 있을지 고민해보았다.
   - 예전에 들었던 스프링 강의를 통해 `h2` 데이터베이스를 `in-memory` 모드로 실행하여 테스트를 진행해봤던 경험이 떠올랐다. `PostgreSQL`에서는 내부적으로 지원해주진 않는 것 같았고 `pg-mem`이라는 라이브러리가 거의 유일해보였다. 마침 `NPM` 주간 다운로드수가 10만 이상으로 아주 낮지 않았고, 버전 업데이트도 꾸준히 되고 있다고 보여 좋은 선택지라고 생각이 들었다.(2023.11.26 기준)
 
     <img width="373" alt="image" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/9474a1be-1b75-4d0c-a052-5f8d3fb55ac0">
 
-
-- `pg-mem`이란
-
-
+- `pg-mem`이란?
+  - `PostgreSQL`을 모방하여 메모리에서 실행시킬 수 있는 애뮬레이션 라이브러리이다.
+- 적용 방법
+  1. `E2E` 테스트에 사용할 최상위 모듈을 설정한다.(`AppModule`과 `imports`하는 요소들이 다르다.)
+  ```ts
+  @Module({
+    imports: [
+      ConfigModule.forRoot({
+        envFilePath: ['.test.env'],
+        load: [dbConfig, serverConfig],
+        isGlobal: true,
+      }),
+      // NOTE: TypeORM DataSource를 프로바이더로 등록됩니다. 세부 옵션은 initialize-data-source.ts에서 설정합니다.
+      TypeOrmModule.forRoot(),
+      AuthModule,
+      CategoryModule,
+      BudgetModule,
+      ExpenseModule,
+    ],
+    providers: [
+      {
+        provide: APP_PIPE,
+        useFactory: () =>
+          new ValidationPipe({
+            transform: true, // DTO 클래스로 자동 형변환
+            whitelist: true, //DTO 클래스에 없는 속성 제거
+          }),
+      },
+    ],
+  })
+  export class InMemoryTestingModule {}
+  ```
+  2. 데이터베이스에 대한 설정을 해준다. TypeOrmModule의 synchronize: true 옵션을 통해 테이블이 생성될 때 수행되는 쿼리를 
 
 <br>
 
