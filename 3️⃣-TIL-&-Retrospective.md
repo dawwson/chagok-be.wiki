@@ -514,6 +514,7 @@ docker run [실행 옵션] [이미지이름]
 
 ### ✨ 생각해봐야 할 것
 - `Multi Stage Build` 결과
+  - 빌드 스테이지에서 실행 스테이지로 넘어오면서 이미지 크기를 약 `300MB` 정도 줄일 수 있었다.(`1.49GB` -> `1.2GB`)
 
 <img width="275" alt="스크린샷 2023-11-22 오후 5 30 30" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3ebd0c88-f5c6-4837-9023-27271156caaa">
 
