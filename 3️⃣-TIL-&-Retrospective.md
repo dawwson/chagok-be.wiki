@@ -513,6 +513,10 @@ docker run [실행 옵션] [이미지이름]
 <br>
 
 ### ✨ 생각해봐야 할 것
+- `Multi Stage Build` 결과
+
+<img width="275" alt="스크린샷 2023-11-22 오후 5 30 30" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3ebd0c88-f5c6-4837-9023-27271156caaa">
+
 - 프로덕션 환경에서 환경 변수 파일`.env`이 컨테이너 안에 들어있는게 보안상 괜찮을까?
   - `GPT` 피셜로는 테스트나 로컬 개발 환경이 아니라면 `.env` 파일 말고 다르게 관리하는 게 좋다고 한다.
 - `GPT` 피셜 대안
@@ -564,9 +568,40 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 <br>
 
 ## 🔸 AWS
-### ✨ `EC2`, `RDS` 프리티어 혜택 정리
+### ✨ `EC2`, `RDS` 프리티어 무료 혜택 정리
+- EC2
+  - 12개월동안 매월 750시간
+  - SLES t2.micro 또는 t3.micro
+- RDS
+  - 12개월동안 매월 750시간
+  - MySQL, PostgreSQL, MariaDB
+  - AZ db.t2.micro, db.t3.micro, db.t4g.micro
+  - 범용(SSD) 스토리지 20GB
+  - 백업 및 스냅샷용 스토리지 20GB
+
+|<img width="287" alt="Untitled" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/e76c773c-dabe-4887-99ce-ddddf5230ab5">|<img width="283" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/53122ebe-8eaf-4255-9a96-ec1e3ac80588">|
+|---|---|
+
+<br>
+
 ### ✨ `EC2` 환경 설정 방법
+1. 인스턴스 시작
+2. 운영체제 설정 > `Ubuntu 64비트(x86)`
+3. 인스턴스 유형 설정 > `t2.micro`
+4. 키 페어 생성 > `PC`에 저장
+5. 네트워크 설정 > 보안 그룹 설정 & `Allow SSH traffic from 내 IP`
+6. 스토리지 구성 후 인스턴스 생성
+7. 탄력적 `IP` 생성 및 인스턴스에 적용
+8. 로컬에서 접속 테스트
+```bash
+ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
+```
+
+<br>
+
 ### ✨ `RDS` 환경 설정 방법
+
+<br>
 
 # 2. Retrospective(with 4L)
 
