@@ -728,15 +728,24 @@ TypeOrmModule.forRootAsync({
     <img width="500" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3d6ad85a-7da6-411b-a393-ef241b5026ee">
 
 <br>
+<br>
 
 # 2. Retrospective(with 4L)
-
-
 ## 2023.11.25
 - `Liked` 좋았던 것
+  - 이전에 왠지 모를 두려움(과금 폭탄, AWS 해킹, 걍 어려울 것 같음...)에 해보지 못했던 AWS를 적용해보는 과정에서, 두려움을 극복하고 하나씩 적용해보니 꽤 즐거웠다.
+  - in-memory 데이터베이스 애뮬레이션 라이브러리 적용해본 것도 새롭게 해본 거라 즐거웠다.
 
 - `Learned` 배운 것
+  - 위 TTL에 적은 모든 것.
+  - AWS 보안 그룹, VPC, SSH 접속 등과 같은 것들에 대해 알게 되었다.
+  - 두려움을 극복하면 즐거운 일을 할 기회가 생긴다.
 
 - `Lacked` 부족했던 것
+  - 계속 계획했던 일정에서 생각보다 더 오래 걸려 다른 일정들이 딜레이가 됐다.
+  - 시간에 쫓기다 보니 코드 리팩터 할 게 산더미다.
+  - 데이터베이스 마이그레이션 코드를 작성 못했다.
 
 - `Longed for` 바라는 것
+  - 과금에 대한 걱정만 없다면 GitHub Actions를 사용하여 배포 자동화를, 그리고 브랜치 Merge 전 테스트 자동화 하는 워크플로우를 만들어보고 싶다. 
+  - Docker 빌드 이미지 크기가 1GB가 넘어가는데, GitHub Actions는 개인 무료 계정에 대해 500MB까지만 무료여서 나중으로 미뤘다...
