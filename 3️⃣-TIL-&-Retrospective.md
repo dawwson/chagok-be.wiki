@@ -615,14 +615,67 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 <img width="300" alt="7" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/bdbee226-df42-4650-b98d-9cfdabb05d9d">
 
 8. 로컬에서 접속 테스트
+- EC2 보안 그룹에서 인바운드 규칙 추가 후 진행
+  - 유형 - `SSH` / 프로토콜 - `TCP` / 포트 범위 - 22
 ```bash
 ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 ```
 <img width="300" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
 
 <br>
+<br>
 
 ### ✨ `RDS` 환경 설정 방법
+1. 데이터베이스 생성
+<img width="300" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/bb7f9c71-774b-48dc-b54c-7d4dcb730312">
+
+2. 엔진 유형 설정(`PostgreSQL`)
+<img width="300" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/2d7de1c9-04e3-4ad1-9828-21cf58d58be4">
+
+3. 엔진 버전 설정
+<img width="300" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/1c097dca-14c9-4a8a-b586-75bdda9f0ccd">
+
+4. 템플릿 설정
+<img width="300" alt="7" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/6811eadb-3129-4693-ab1a-f331545ae8c7">
+
+5. `DB` 인스턴스 식별자, 마스터 사용자 이름 및 암호 설정 ⇒ 이걸로 로컬에서 접속 테스트
+<img width="300" alt="4" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/f1cc1219-565c-4565-8593-c86edd773180">
+
+6. 인스턴스 구성 옵션 설정
+<img width="300" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/4328d4ab-cb64-4e6c-9651-a0f60b732da9">
+
+7. 스토리지 설정(`20GB`까지가 무료)
+<img width="300" alt="6" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/09dac69f-7cee-4dab-83c9-4350bad0aa40">
+
+<br>
+
+### ✨ `EC2` ↔️ `RDS` 연동 방법
+- 참고 자료
+  - [[AWS RDS] EC2와 RDS 연동하기 / EC2에서 RDS 접근하기](https://codesyun.tistory.com/303)
+
+1. RDS 보안 그룹 생성
+- EC2의 VPC ID, 서브넷 ID, 보안 그룹 기억하기
+- RDS 보안 그룹 생성
+  - VPC를 EC2의 VPC ID로 설정함 => EC2와 RDS를 동일 VPC에 두기 위함이다.
+
+2. RDS 보안 그룹에 인바운드 규칙 추가
+- EC2에서 오는 요청을 받기 위함이다.
+<img width="300" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/355d524d-3437-401a-b4a1-463679fe697c">
+
+3. RDS > 데이터베이스 > 데이터베이스 선택 > 수정 > 새로 생성한 보안 그룹 설정 > 즉시 적용
+
+### ✨ 로컬 환경에서 접속 방법
+- EC2 보안 그룹 인바운드 규칙 수정
+  - `HTTP` 연결 : 유형 - 사용자 지정 `TCP` / 프로토콜 - `TCP` / 포트 범위 - `Docker` 이미지 실행 컨테이너 포트
+  - `RDS` 연결 : 유형 - `PostgreSQL` / 프로토콜 - `TCP` / 포트 범위 - `RDS` 포트
+  - `SSH` 연결 : 유형 - `SSH` / 프로토콜 - `TCP` / 포트 범위 - 22
+<img width="300" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b6cc527a-35c3-4890-b653-a49b03b026de">
+
+- 소스 코드 수정
+
+- 실행 결과
+  - `HTTP` 연결
+
 
 <br>
 
