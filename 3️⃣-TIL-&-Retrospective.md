@@ -525,7 +525,7 @@ docker run [실행 옵션] [이미지이름]
     <img width="275" alt="스크린샷 2023-11-22 오후 5 30 30" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3ebd0c88-f5c6-4837-9023-27271156caaa">
 
 
-- 프로덕션 환경에서 환경 변수 파일`.env`이 컨테이너 안에 들어있는게 보안상 괜찮을까?
+- **프로덕션 환경에서 환경 변수 파일`.env`이 컨테이너 안에 들어있는게 보안상 괜찮을까?**
   - `GPT` 피셜로는 테스트나 로컬 개발 환경이 아니라면 `.env` 파일 말고 다르게 관리하는 게 좋다고 한다.
 - `GPT` 피셜 대안
   1. `Docker Compose`의 `env_file` 옵션을 사용하여 `.env` 파일을 컨테이너에 전달한다.
@@ -625,10 +625,6 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 
   <img width="500" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
 
-- 참고 자료
-  - [[AWS] EC2에서 RDS로 VPC 통신을 어떻게 하나요?](https://support.bespinglobal.com/ko/support/solutions/articles/73000615322--aws-ec2%EC%97%90%EC%84%9C-rds%EB%A1%9C-vpc-%ED%86%B5%EC%8B%A0%EC%9D%84-%EC%96%B4%EB%96%BB%EA%B2%8C-%ED%95%98%EB%82%98%EC%9A%94-)
-  - [[AWS RDS] EC2와 RDS 연동하기 / EC2에서 RDS 접근하기](https://codesyun.tistory.com/303)
-
 <br>
 
 ### ✨ `RDS` 환경 설정 방법
@@ -659,6 +655,7 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 
 ### ✨ `EC2` ↔️ `RDS` 연동 방법
 - 참고 자료
+  - [[AWS] EC2에서 RDS로 VPC 통신을 어떻게 하나요?](https://support.bespinglobal.com/ko/support/solutions/articles/73000615322--aws-ec2%EC%97%90%EC%84%9C-rds%EB%A1%9C-vpc-%ED%86%B5%EC%8B%A0%EC%9D%84-%EC%96%B4%EB%96%BB%EA%B2%8C-%ED%95%98%EB%82%98%EC%9A%94-)
   - [[AWS RDS] EC2와 RDS 연동하기 / EC2에서 RDS 접근하기](https://codesyun.tistory.com/303)
 
 1. `RDS` 보안 그룹 생성
@@ -672,6 +669,8 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
   <img width="500" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/355d524d-3437-401a-b4a1-463679fe697c">
 
 3. `RDS` > 데이터베이스 > 데이터베이스 선택 > 수정 > 새로 생성한 보안 그룹 설정 > 즉시 적용
+
+<br>
 
 ### ✨ `EC2`에서 `Docker` 이미지 실행
 1. `SSH`로 접속
@@ -731,7 +730,6 @@ TypeOrmModule.forRootAsync({
 
     <img width="500" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3d6ad85a-7da6-411b-a393-ef241b5026ee">
 
-<br>
 <br>
 
 # 2. Retrospective(with 4L)
