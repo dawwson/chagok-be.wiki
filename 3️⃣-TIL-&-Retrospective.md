@@ -593,16 +593,32 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 
 ### ✨ `EC2` 환경 설정 방법
 1. 인스턴스 시작
+<img width="379" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/66eb6f6a-e69d-4ddb-be94-02a5cba6422c">
+
 2. 운영체제 설정 > `Ubuntu 64비트(x86)`
+<img width="758" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/cf1bd7f2-da60-4d06-b9e2-a381abea1d8f">
+
 3. 인스턴스 유형 설정 > `t2.micro`
+<img width="757" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/64a89b4e-7848-46f0-b247-822ba7ebed40">
+
 4. 키 페어 생성 > `PC`에 저장
+<img width="764" alt="4" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b9fe72b2-8538-4cc8-b74c-e5cc6682d37c">
+
+
 5. 네트워크 설정 > 보안 그룹 설정 & `Allow SSH traffic from 내 IP`
+<img width="759" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/334978da-65ad-41e9-8393-e86dfda8e24c">
+
 6. 스토리지 구성 후 인스턴스 생성
+<img width="763" alt="6" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3a21ed7f-4fe0-490a-851f-a8fd1022610d">
+
 7. 탄력적 `IP` 생성 및 인스턴스에 적용
+<img width="756" alt="7" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/bdbee226-df42-4650-b98d-9cfdabb05d9d">
+
 8. 로컬에서 접속 테스트
 ```bash
 ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 ```
+<img width="825" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
 
 <br>
 
