@@ -575,15 +575,15 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 
 <br>
 
-## 1-6. AWS
+## 1-6. `AWS`
 ### ✨ `EC2`, `RDS` 프리티어 무료 혜택 정리
-- EC2
+- `EC2`
   - 12개월동안 매월 750시간
-  - SLES t2.micro 또는 t3.micro
-- RDS
+  - `SLES t2.micro` 또는 `t3.micro`
+- `RDS`
   - 12개월동안 매월 750시간
-  - MySQL, PostgreSQL, MariaDB
-  - AZ db.t2.micro, db.t3.micro, db.t4g.micro
+  - `MySQL`, `PostgreSQL`, `MariaDB`
+  - `AZ db.t2.micro`, `db.t3.micro`, `db.t4g.micro`
   - 범용(SSD) 스토리지 20GB
   - 백업 및 스냅샷용 스토리지 20GB
 
@@ -594,25 +594,25 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 
 ### ✨ `EC2` 환경 설정 방법
 1. 인스턴스 시작
-<img width="300" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/66eb6f6a-e69d-4ddb-be94-02a5cba6422c">
+<img width="500" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/66eb6f6a-e69d-4ddb-be94-02a5cba6422c">
 
 2. 운영체제 설정 > `Ubuntu 64비트(x86)`
-<img width="300" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/cf1bd7f2-da60-4d06-b9e2-a381abea1d8f">
+<img width="500" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/cf1bd7f2-da60-4d06-b9e2-a381abea1d8f">
 
 3. 인스턴스 유형 설정 > `t2.micro`
-<img width="300" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/64a89b4e-7848-46f0-b247-822ba7ebed40">
+<img width="500" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/64a89b4e-7848-46f0-b247-822ba7ebed40">
 
 4. 키 페어 생성 > `PC`에 저장
-<img width="300" alt="4" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b9fe72b2-8538-4cc8-b74c-e5cc6682d37c">
+<img width="500" alt="4" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b9fe72b2-8538-4cc8-b74c-e5cc6682d37c">
 
 5. 네트워크 설정 > 보안 그룹 설정 & `Allow SSH traffic from 내 IP`
-<img width="300" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/334978da-65ad-41e9-8393-e86dfda8e24c">
+<img width="500" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/334978da-65ad-41e9-8393-e86dfda8e24c">
 
 6. 스토리지 구성 후 인스턴스 생성
-<img width="300" alt="6" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3a21ed7f-4fe0-490a-851f-a8fd1022610d">
+<img width="500" alt="6" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3a21ed7f-4fe0-490a-851f-a8fd1022610d">
 
 7. 탄력적 `IP` 생성 및 인스턴스에 적용
-<img width="300" alt="7" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/bdbee226-df42-4650-b98d-9cfdabb05d9d">
+<img width="500" alt="7" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/bdbee226-df42-4650-b98d-9cfdabb05d9d">
 
 8. 로컬에서 접속 테스트
 - EC2 보안 그룹에서 인바운드 규칙 추가 후 진행
@@ -622,32 +622,34 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 ```
 
 - 결과
-  <img width="300" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
 
-<br>
+  <img width="500" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
+
 <br>
 
 ### ✨ `RDS` 환경 설정 방법
 1. 데이터베이스 생성
-<img width="300" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/bb7f9c71-774b-48dc-b54c-7d4dcb730312">
+
+  <img width="500" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/bb7f9c71-774b-48dc-b54c-7d4dcb730312">
 
 2. 엔진 유형 설정(`PostgreSQL`)
-<img width="300" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/2d7de1c9-04e3-4ad1-9828-21cf58d58be4">
+
+  <img width="500" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/2d7de1c9-04e3-4ad1-9828-21cf58d58be4">
 
 3. 엔진 버전 설정
-<img width="300" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/1c097dca-14c9-4a8a-b586-75bdda9f0ccd">
+  <img width="500" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/1c097dca-14c9-4a8a-b586-75bdda9f0ccd">
 
 4. 템플릿 설정
-<img width="300" alt="7" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/6811eadb-3129-4693-ab1a-f331545ae8c7">
+  <img width="500" alt="7" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/6811eadb-3129-4693-ab1a-f331545ae8c7">
 
 5. `DB` 인스턴스 식별자, 마스터 사용자 이름 및 암호 설정 ⇒ 이걸로 로컬에서 접속 테스트
-<img width="300" alt="4" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/f1cc1219-565c-4565-8593-c86edd773180">
+  <img width="500" alt="4" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/f1cc1219-565c-4565-8593-c86edd773180">
 
 6. 인스턴스 구성 옵션 설정
-<img width="300" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/4328d4ab-cb64-4e6c-9651-a0f60b732da9">
+  <img width="500" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/4328d4ab-cb64-4e6c-9651-a0f60b732da9">
 
 7. 스토리지 설정(`20GB`까지가 무료)
-<img width="300" alt="6" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/09dac69f-7cee-4dab-83c9-4350bad0aa40">
+  <img width="500" alt="6" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/09dac69f-7cee-4dab-83c9-4350bad0aa40">
 
 <br>
 
@@ -655,29 +657,75 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 - 참고 자료
   - [[AWS RDS] EC2와 RDS 연동하기 / EC2에서 RDS 접근하기](https://codesyun.tistory.com/303)
 
-1. RDS 보안 그룹 생성
-- EC2의 VPC ID, 서브넷 ID, 보안 그룹 기억하기
-- RDS 보안 그룹 생성
-  - VPC를 EC2의 VPC ID로 설정함 => EC2와 RDS를 동일 VPC에 두기 위함이다.
+1. `RDS` 보안 그룹 생성
+- `EC2`의 `VPC ID`, 서브넷 `ID`, 보안 그룹 기억하기
+- `RDS` 보안 그룹 생성
+  - `VPC`를 `EC2`의 `VPC ID`로 설정함 => `EC2`와 `RDS`를 동일 `VPC`에 두기 위함이다.
 
-2. RDS 보안 그룹에 인바운드 규칙 추가
-- EC2에서 오는 요청을 받기 위함이다.
-  <img width="300" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/355d524d-3437-401a-b4a1-463679fe697c">
+2. `RDS` 보안 그룹에 인바운드 규칙 추가
+- `EC2`에서 오는 요청을 받기 위함이다.
 
-3. RDS > 데이터베이스 > 데이터베이스 선택 > 수정 > 새로 생성한 보안 그룹 설정 > 즉시 적용
+  <img width="500" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/355d524d-3437-401a-b4a1-463679fe697c">
+
+3. `RDS` > 데이터베이스 > 데이터베이스 선택 > 수정 > 새로 생성한 보안 그룹 설정 > 즉시 적용
+
+### ✨ `EC2`에서 `Docker` 이미지 실행
+1. `SSH`로 접속
+```bash
+ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
+```
+
+2. `Docker` 설치 & 로그인
+```bash
+sudo snap install docker
+sudo docker login -u {액세스 토큰}
+```
+
+3. `Docker Hub`에서 이미지 내려받기
+```bash
+sudo docker pull [username]/[repository]:[태그]
+```
+
+4. 이미지 실행
+```bash
+docker run --name [컨테이너 이름] [이미지 이름]:[태그]
+```
+
+5. 결과
+<img width="500" alt="1" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/7e1214f7-bfff-4118-b1ea-77607b1c3628">
+
+<br>
 
 ### ✨ 로컬 환경에서 접속 방법
-- EC2 보안 그룹 인바운드 규칙 수정
-  - `HTTP` 연결 : 유형 - 사용자 지정 `TCP` / 프로토콜 - `TCP` / 포트 범위 - `Docker` 이미지 실행 컨테이너 포트
-  - `RDS` 연결 : 유형 - `PostgreSQL` / 프로토콜 - `TCP` / 포트 범위 - `RDS` 포트
-  - `SSH` 연결 : 유형 - `SSH` / 프로토콜 - `TCP` / 포트 범위 - 22
-    <img width="300" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b6cc527a-35c3-4890-b653-a49b03b026de">
+- `EC2` 보안 그룹 인바운드 규칙 수정
+  - `HTTP` 요청 : 유형 - 사용자 지정 `TCP` / 프로토콜 - `TCP` / 포트 범위 - `Docker` 이미지 실행 컨테이너 포트
+  - 데이터베이스 접속 : 유형 - `PostgreSQL` / 프로토콜 - `TCP` / 포트 범위 - `RDS` 포트
+  - `SSH` 접속 : 유형 - `SSH` / 프로토콜 - `TCP` / 포트 범위 - 22
+
+    <img width="500" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b6cc527a-35c3-4890-b653-a49b03b026de">
 
 - 소스 코드 수정
+```ts
+TypeOrmModule.forRootAsync({
+  // ...(생략)
+  useFactory: () => {
+    return {
+    // FIXME: RDS DB 접근 시 ssl 인증을 요구함.
+    //        개발 단계에서는 ssl 검증을 생략할 수 있으나, 프로덕션 단계에서는 인증서를 쓰는 게 좋다.
+      ssl: { rejectUnauthorized: false },
+    };
+  },
+})
+```
 
 - 실행 결과
-  - `HTTP` 연결
+  - `HTTP` 요청 결과
 
+    <img width="500" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c78dcf41-cab8-4177-860f-a593fc9f9020">
+
+  - 데이터베이스 접속 결과(RDS 생성 시 지정한 마스터 아이디와 암호로 접속한다.)
+
+    <img width="500" alt="3" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3d6ad85a-7da6-411b-a393-ef241b5026ee">
 
 <br>
 
