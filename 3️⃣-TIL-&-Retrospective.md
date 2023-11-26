@@ -625,6 +625,10 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 
   <img width="500" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
 
+- 참고 자료
+  - [[AWS] EC2에서 RDS로 VPC 통신을 어떻게 하나요?](https://support.bespinglobal.com/ko/support/solutions/articles/73000615322--aws-ec2%EC%97%90%EC%84%9C-rds%EB%A1%9C-vpc-%ED%86%B5%EC%8B%A0%EC%9D%84-%EC%96%B4%EB%96%BB%EA%B2%8C-%ED%95%98%EB%82%98%EC%9A%94-)
+  - [[AWS RDS] EC2와 RDS 연동하기 / EC2에서 RDS 접근하기](https://codesyun.tistory.com/303)
+
 <br>
 
 ### ✨ `RDS` 환경 설정 방법
