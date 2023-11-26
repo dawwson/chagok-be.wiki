@@ -515,9 +515,12 @@ docker run [실행 옵션] [이미지이름]
 ### ✨ 빌드 결과 및 생각해봐야 할 것
 - `Multi Stage Build` 결과
   - 멀티 스테이지 활용 전/후를 비교했을 때 이미지 크기를 약 `100MB` 정도 줄일 수 있었다.(`1.35GB` -> `1.24GB`)
+
     <img width="978" alt="스크린샷 2023-11-26 오후 5 28 02" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/cd49f04f-bfbb-48f1-ac1a-10d6a5282877">
     <img width="973" alt="스크린샷 2023-11-26 오후 5 31 57" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/63ad5309-6e0b-4177-a117-e2860d2cb211">
+
   - 앱 실행에 필요한 파일들만 남은 이미지 내부 디렉토리
+
     <img width="275" alt="스크린샷 2023-11-22 오후 5 30 30" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/3ebd0c88-f5c6-4837-9023-27271156caaa">
 
 
@@ -531,8 +534,8 @@ docker run [실행 옵션] [이미지이름]
 <br>
 
 ### ✨ `Docker Hub`에 이미지 올리기
-1. Docker Hub 홈페이지에서 로그인 후, create repository 를 통해 이미지를 업로드할 repoistory를 만든다.
-2. 터미널에서 해당 Docker Hub 계정에 로그인 한다.
+1. `Docker Hub` 홈페이지에서 로그인 후, `create repository` 를 통해 이미지를 업로드할 `repository`를 만든다.
+2. 터미널에서 해당 `Docker Hub` 계정에 로그인한다.
 ```bash
 # 아래 방법 중 하나로 로그인(로컬에 인증정보 저장됨)
 # 1. 액세스 토큰으로 로그인
