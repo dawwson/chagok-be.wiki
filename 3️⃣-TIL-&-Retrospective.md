@@ -620,7 +620,9 @@ Error: connect ECONNREFUSED 127.0.0.1:5432
 ```bash
 ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 ```
-<img width="300" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
+
+- 결과
+  <img width="300" alt="8" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/c105b3cc-cb6a-4edc-b383-da2d432e6056">
 
 <br>
 <br>
@@ -660,7 +662,7 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
 
 2. RDS 보안 그룹에 인바운드 규칙 추가
 - EC2에서 오는 요청을 받기 위함이다.
-<img width="300" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/355d524d-3437-401a-b4a1-463679fe697c">
+  <img width="300" alt="5" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/355d524d-3437-401a-b4a1-463679fe697c">
 
 3. RDS > 데이터베이스 > 데이터베이스 선택 > 수정 > 새로 생성한 보안 그룹 설정 > 즉시 적용
 
@@ -669,7 +671,7 @@ ssh -i "키페어 파일명.pem" ubuntu@[탄력적 IP]
   - `HTTP` 연결 : 유형 - 사용자 지정 `TCP` / 프로토콜 - `TCP` / 포트 범위 - `Docker` 이미지 실행 컨테이너 포트
   - `RDS` 연결 : 유형 - `PostgreSQL` / 프로토콜 - `TCP` / 포트 범위 - `RDS` 포트
   - `SSH` 연결 : 유형 - `SSH` / 프로토콜 - `TCP` / 포트 범위 - 22
-<img width="300" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b6cc527a-35c3-4890-b653-a49b03b026de">
+    <img width="300" alt="2" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/b6cc527a-35c3-4890-b653-a49b03b026de">
 
 - 소스 코드 수정
 
