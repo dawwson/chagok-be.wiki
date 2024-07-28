@@ -247,10 +247,21 @@ export class SetMonthlyBudgetRequestBody {
 
     <img width="700px" src="https://github.com/dawwson/budget-keeper-be/assets/45624238/161a9acd-d22f-4667-923d-323aae2fb463">
 
-- 장점
-  - 실제 데이터베이스로 테스트 했을 때와의 테스트 실행 시간은 비교해보지 못했지만 19개의 테스트 케이스가 8초 이내로 실행되어 체감 속도가 느리지 않다는 것을 알 수 있었다.
-  - 테스트 데이터 `seed`와 테스트 종료 후 `rollback`하는 과정이 단순하여 매우매우매우 편했다.
-  - 로컬 개발 환경 데이터베이스에 영향을 주지 않고, 테스트 종료 후 모든 데이터와 커넥션이 초기화 되어 매우 편했다!
+- 결과
+  1. 테스트 수행 시간이 약 `37%` 감소했다.
+  
+    <table>
+      <tr>
+        <td><img width="200px" src="https://github.com/user-attachments/assets/89712aff-c669-4976-846f-999cb5cb7439"></td>
+        <td><img width="200px" src="https://github.com/user-attachments/assets/e5ac08a6-d463-46d4-9e85-aaddcb2b9587"></td>
+      </tr>
+    </table>
+
+  2. 개발 환경의 데이터베이스에 영향을 주지 않으면서 테스트 데이터를 생성 및 초기화 가능하다.
+
+    - 테스트를 위한 별도의 데이터베이스를 만들지 않아도 된다.
+    - 미리 지정한 테스트 데이터를 매 테스트마다 생성하고, 테스트 종료 후 처음에 테스트를 생성했던 상태로 롤백(rollback)할 수 있다.
+
 - 단점
   - `join` 후 조회 결과를 엔티티가 아니라 raw 값으로 결과를 받아오는 쿼리에 대해서 특정 컬럼 값이 `null`로 나오는 현상이 발생했다. 
   - 실제 데이터베이스 연결 후 `API` 요청 테스트에서는 발생하지 않는 현상이라 조금 더 확인이 필요한 부분이다.(내가 테스트 코드 또는 비즈니스 로직을 잘못 작성한 것인지, `pg-mem`의 문제인지 아직 잘 모르겠다.)
