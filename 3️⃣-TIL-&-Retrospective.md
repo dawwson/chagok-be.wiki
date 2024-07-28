@@ -250,17 +250,17 @@ export class SetMonthlyBudgetRequestBody {
 - 결과
   1. 테스트 수행 시간이 약 `37%` 감소했다.
   
-    <table>
-      <tr>
-        <td><img width="200px" src="https://github.com/user-attachments/assets/89712aff-c669-4976-846f-999cb5cb7439"></td>
-        <td><img width="200px" src="https://github.com/user-attachments/assets/e5ac08a6-d463-46d4-9e85-aaddcb2b9587"></td>
-      </tr>
-    </table>
+      <table>
+        <tr>
+          <td><img width="200px" src="https://github.com/user-attachments/assets/89712aff-c669-4976-846f-999cb5cb7439"></td>
+          <td><img width="200px" src="https://github.com/user-attachments/assets/e5ac08a6-d463-46d4-9e85-aaddcb2b9587"></td>
+        </tr>
+      </table>
 
   2. 개발 환경의 데이터베이스에 영향을 주지 않으면서 테스트 데이터를 생성 및 초기화 가능하다.
 
-    - 테스트를 위한 별도의 데이터베이스를 만들지 않아도 된다.
-    - 미리 지정한 테스트 데이터를 매 테스트마다 생성하고, 테스트 종료 후 처음에 테스트를 생성했던 상태로 롤백(rollback)할 수 있다.
+      - 테스트를 위한 별도의 데이터베이스를 만들지 않아도 된다.
+      - 미리 지정한 테스트 데이터를 매 테스트마다 생성하고, 테스트 종료 후 처음에 테스트를 생성했던 상태로 롤백(rollback)할 수 있다.
 
 - 단점
   - `join` 후 조회 결과를 엔티티가 아니라 raw 값으로 결과를 받아오는 쿼리에 대해서 특정 컬럼 값이 `null`로 나오는 현상이 발생했다. 
