@@ -105,7 +105,7 @@ HTTP/1.1 409 Conflict
 Content-Type: application/json
 
 {
-  "path": "/auth/sign-up",
+  "path": "POST /auth/sign-up",
   "errorCode": "USER_EMAIL_IS_DUPLICATED",
   "detail": "사용할 수 없는 이메일입니다.",
   "timestamp": "2024-08-12T07:26:31.064Z"
@@ -161,7 +161,7 @@ HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
 {
-  "path": "/auth/sign-in",
+  "path": "POST /auth/sign-in",
   "errorCode": "USER_EMAIL_DO_NOT_EXIST",
   "detail": "존재하지 않는 이메일입니다.",
   "timestamp": "2024-08-12T07:28:01.816Z"
@@ -175,7 +175,7 @@ HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
 {
-  "path": "/auth/sign-in",
+  "path": "POST /auth/sign-in",
   "errorCode": "USER_PASSWORD_IS_WRONG",
   "detail": "비밀번호가 일치하지 않습니다.",
   "timestamp": "2024-08-12T07:28:38.296Z"
@@ -433,7 +433,7 @@ HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
 {
-  "path": "/expenses",
+  "path": "POST /expenses",
   "errorCode": "INVALID_CATEGORY_ID",
   "detail": "유효하지 않은 categoryId 입니다.",
   "timestamp": "2024-08-12T07:31:09.317Z"
