@@ -695,10 +695,8 @@ Content-Type: application/json
 - 성공
 
 ```bash
-HTTP/1.1 200 OK
+HTTP/1.1 204 No Content
 Content-Type: application/json
-
-{}
 ```
 
 - 실패 - 존재하지 않거나 접근 권한이 없음(보안을 위해 404로 처리합니다.)
@@ -708,7 +706,7 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 {
-  "path": "DELETE /expenses/1",
+  "path": "DELETE /expenses/123",
   "errorCode": "EXPENSE_NOT_FOUND",
   "detail": "지출이 존재하지 않습니다.",
   "timestamp": "2024-08-12T07:44:05.936Z"
