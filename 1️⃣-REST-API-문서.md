@@ -29,15 +29,15 @@
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| message | string | 성공 메세지 | O |
 | data | JSON or JSON[ ] | 처리된 자원 데이터 | X |
 
 ## 실패 응답
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| message | string | 실패 메세지 | O |
-| error | string | 에러 원인 | O |
-| statusCode | number | http 상태 코드 | O |
+| path | string | 에러 발생 경로 | O |
+| errorCode | string | 에러 코드 | O |
+| detail | number | 에러 설명 | O |
+| timestamp | string | 에러 발생 시간 | O |
 
 <br>
 
@@ -91,7 +91,6 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
-  "message": "회원가입 성공했습니다.",
   "data": {
     "id": "68e6bfa3-64f6-424f-9bcd-afa7ead060ce",
     "email": "test@gmail.com",
@@ -106,9 +105,10 @@ HTTP/1.1 409 Conflict
 Content-Type: application/json
 
 {
-  "message": "사용할 수 없는 이메일입니다.",
-  "error": "Conflict",
-  "statusCode": 409
+  "path": "/auth/sign-up",
+  "errorCode": "USER_EMAIL_IS_DUPLICATED",
+  "detail": "사용할 수 없는 이메일입니다.",
+  "timestamp": "2024-08-12T07:26:31.064Z"
 }
 ```
 
@@ -147,7 +147,6 @@ Content-Type: application/json
 Set-Cookie: accessToken={JWT}
 
 {
-  "message": "로그인 성공했습니다.",
   "data": {
     "id": "25421807-0d5d-456d-83b9-86573fb8e570",
     "email": "test@gmail.com"
@@ -162,9 +161,10 @@ HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
 {
-  "message": "존재하지 않는 이메일입니다.",
-  "error": "Unauthorized",
-  "statusCode": 401
+  "path": "/auth/sign-in",
+  "errorCode": "USER_EMAIL_DO_NOT_EXIST",
+  "detail": "존재하지 않는 이메일입니다.",
+  "timestamp": "2024-08-12T07:28:01.816Z"
 }
 ```
 
@@ -175,9 +175,10 @@ HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
 {
-  "message": "비밀번호가 일치하지 않습니다.",
-  "error": "Unauthorized",
-  "statusCode": 401
+  "path": "/auth/sign-in",
+  "errorCode": "USER_PASSWORD_IS_WRONG",
+  "detail": "비밀번호가 일치하지 않습니다.",
+  "timestamp": "2024-08-12T07:28:38.296Z"
 }
 ```
 
@@ -209,7 +210,6 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message": "카테고리 목록 조회 성공했습니다.",
   "data": [
     {
       "id": 1,
@@ -282,7 +282,6 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message": "월별 예산 설정 성공했습니다.",
   "data": {
     "id": 1,
     "year": "2023",
@@ -354,7 +353,6 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message": "월별 예산 추천 성공했습니다.",
   "data": {
     "year": "2023",
     "month": "12",
@@ -416,7 +414,6 @@ HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
-  "message": "지출 생성 성공했습니다.",
   "data": {
     "id": 5,
     "categoryId": 1,
@@ -436,9 +433,10 @@ HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
 {
-  "message": "카테고리 ID가 유효하지 않습니다.",
-  "error": "Bad Request",
-  "statusCode": 400
+  "path": "/expenses",
+  "errorCode": "INVALID_CATEGORY_ID",
+  "detail": "유효하지 않은 categoryId 입니다.",
+  "timestamp": "2024-08-12T07:31:09.317Z"
 }
 ```
 
@@ -485,7 +483,6 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message": "지출 수정 성공했습니다.",
   "data": {
     "id": 1,
     "categoryId": 1,
@@ -505,9 +502,10 @@ HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
 {
-  "message": "카테고리 ID가 유효하지 않습니다.",
-  "error": "Bad Request",
-  "statusCode": 400
+  "path": "PATCH /expenses/1",
+  "errorCode": "INVALID_CATEGORY_ID",
+  "detail": "유효하지 않은 categoryId 입니다.",
+  "timestamp": "2024-08-12T07:34:54.607Z"
 }
 ```
 
@@ -518,9 +516,10 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 {
-  "message": "지출이 존재하지 않습니다.",
-  "error": "Not Found",
-  "statusCode": 404
+  "path": "PATCH /expenses/123",
+  "errorCode": "EXPENSE_NOT_FOUND",
+  "detail": "지출이 존재하지 않습니다.",
+  "timestamp": "2024-08-12T07:35:59.852Z"
 }
 ```
 
@@ -581,7 +580,6 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message": "지출 목록 조회 성공했습니다.",
   "data": {
     "totalAmount": 40000,
     "totalAmountByCategory": [
@@ -653,7 +651,6 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message": "지출 상세 조회 성공했습니다.",
   "data": {
     "id": 1,
     "categoryId": 1,
@@ -674,9 +671,10 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 {
-  "message": "지출이 존재하지 않습니다.",
-  "error": "Not Found",
-  "statusCode": 404
+  "path": "GET /expenses/123",
+  "errorCode": "EXPENSE_NOT_FOUND",
+  "detail": "지출이 존재하지 않습니다.",
+  "timestamp": "2024-08-12T07:37:13.591Z"
 }
 ```
 
@@ -700,9 +698,7 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{
-  "message": "지출 삭제 성공했습니다."
-}
+{}
 ```
 
 - 실패 - 존재하지 않거나 접근 권한이 없음(보안을 위해 404로 처리합니다.)
@@ -712,9 +708,10 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 {
-  "message": "지출이 존재하지 않습니다.",
-  "error": "Not Found",
-  "statusCode": 404
+  "path": "DELETE /expenses/1",
+  "errorCode": "EXPENSE_NOT_FOUND",
+  "detail": "지출이 존재하지 않습니다.",
+  "timestamp": "2024-08-12T07:44:05.936Z"
 }
 ```
 
@@ -762,7 +759,6 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message": "지출 통계 조회 성공했습니다.",
   "data": {
     "comparedToLastMonth": [
       {
