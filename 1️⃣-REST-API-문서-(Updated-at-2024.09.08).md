@@ -735,7 +735,7 @@ Content-Type: application/json
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| categoryId | number | :카테고리 고유 식별자 | O |
+| categoryId | number | 카테고리 고유 식별자 | O |
 | categoryName | string | 카테고리 이름 | O |
 | lastMonthExpense | number | 해당 카테고리의 지난 달 지출 합계(단위: 원) | O |
 | thisMonthExpense | number | 해당 카테고리의 이번 달 지출 합계(단위: 원) | O |
