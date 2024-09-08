@@ -426,16 +426,16 @@ Content-Type: application/json
 }
 ```
 
-- 실패 - 유효하지 않은 categoryId
+- 실패 - 존재하지 않는 categoryId
 
 ```bash
-HTTP/1.1 400 Bad Request
+HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 {
   "path": "POST /expenses",
-  "errorCode": "INVALID_CATEGORY_ID",
-  "detail": "유효하지 않은 categoryId 입니다.",
+  "errorCode": "CATEGORY_NOT_FOUND",
+  "detail": "카테고리가 존재하지 않습니다.",
   "timestamp": "2024-08-12T07:31:09.317Z"
 }
 ```
@@ -495,17 +495,17 @@ Content-Type: application/json
 }
 ```
 
-- 실패 - 유효하지 않은 categoryId
+- 실패 - 존재하지 않는 categoryId
 
 ```bash
-HTTP/1.1 400 Bad Request
+HTTP/1.1 404 Not Found
 Content-Type: application/json
 
 {
-  "path": "PATCH /expenses/1",
-  "errorCode": "INVALID_CATEGORY_ID",
-  "detail": "유효하지 않은 categoryId 입니다.",
-  "timestamp": "2024-08-12T07:34:54.607Z"
+  "path": "PATCH /expenses/123",
+  "errorCode": "CATEGORY_NOT_FOUND",
+  "detail": "카테고리가 존재하지 않습니다.",
+  "timestamp": "2024-08-12T07:31:09.317Z"
 }
 ```
 
@@ -543,7 +543,7 @@ Content-Type: application/json
 | --- | --- | :---: |
 | startDate | 조회 시작일(ISO string) | O |
 | endDate | 조회 종료일(ISO string) | O |
-| category | 조회할 카테고리 | X |
+| categoryId | 조회할 카테고리 ID | X |
 | minAmount | 최소 금액(maxAmount를 포함할 경우 반드시 포함) | X |
 | maxAmount | 최대 금액(minAmount를 포함할 경우 반드시 포함) | X |
 
@@ -552,14 +552,14 @@ Content-Type: application/json
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
 | totalAmount | number | 총 지출 합계(단위: 원) | O |
-| totalAmountsByCategory | CategoryWithTotalAmount | 카테고리별 지출 합계(없으면 빈 배열) | O |
+| expensesByCategory | ExpenseByCategory [ ] | 카테고리별 지출 합계(없으면 빈 배열) | O |
 | expenses | Expense [ ] | 지출 목록(없으면 빈 배열) | O |
-- CategoryWithTotalAmount
+- ExpenseByCategory
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
 | categoryId | number | 카테고리 고유 식별자 | O |
-| name | number | 카테고리 이름 | O |
+| categoryName | string | 카테고리 이름 | O |
 | totalAmount | number | 카테고리 지출 합계(단위: 원) | O |
 - Expense
 
@@ -715,7 +715,7 @@ Content-Type: application/json
 
 ## 지출 통계
 
-- 지난 달/요일 대비 지출 총액, 카테고리 별 소비율 통계를 조회합니다.
+- 지난달/지난주 대비 이번달/이번주 지출 총액, 카테고리 별 소비율 통계를 조회합니다.
 
 ### 요청 URL & 헤더
 
@@ -729,24 +729,24 @@ Content-Type: application/json
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| comparedToLastMonth | ComparedToLastMonth[ ] | 지난 달/이번 달 카테고리 별 지출 합계 | O |
-| comparedToLastWeek | ComparedToLastWeek[ ] | 7일 전/오늘 카테고리 별 지출 합계 | O |
-- ComparedToLastMonth
+| monthlyExpenseByCategory | ComparedToLastMonth[ ] | 지난 달/이번 달 카테고리 별 지출 합계 | O |
+| weeklyExpenseByCategory | ComparedToLastWeek[ ] | 7일 전/오늘 카테고리 별 지출 합계 | O |
+- MonthlyExpenseByCategory
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
 | categoryId | number | :카테고리 고유 식별자 | O |
 | categoryName | string | 카테고리 이름 | O |
-| lastMonthAmount | number | 해당 카테고리의 지난 달 지출 합계(단위: 원) | O |
-| thisMonthAmount | number | 해당 카테고리의 이번 달 지출 합계(단위: 원) | O |
-- ComparedToLastWeek
+| lastMonthExpense | number | 해당 카테고리의 지난 달 지출 합계(단위: 원) | O |
+| thisMonthExpense | number | 해당 카테고리의 이번 달 지출 합계(단위: 원) | O |
+- WeeklyExpenseByCategory
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
 | categoryId | number | 카테고리 고유 식별자 | O |
 | categoryName | string | 카테고리 이름 | O |
-| lastWeekAmount | number | 해당 카테고리의 7일 전 지출 합계(단위: 원) | O |
-| thisWeekAmount | number | 해당 카테고리의 오늘 지출 합계(단위: 원) | O |
+| lastWeekExpense | number | 해당 카테고리의 7일 전 지출 합계(단위: 원) | O |
+| thisWeekExpense | number | 해당 카테고리의 오늘 지출 합계(단위: 원) | O |
 
 ### 응답 예제
 
@@ -758,33 +758,35 @@ Content-Type: application/json
 
 {
   "data": {
-    "comparedToLastMonth": [
+    "monthlyExpenseByCategory": [
       {
 	"categoryId": 1,
 	"categoryName": "식비",
-	"lastMonthAmount": 0,
-	"thisMonthAmount": 15000
+	"lastMonthExpense": 0,
+	"thisMonthExpense": 15000
       },
       {
 	"categoryId": 2,
 	"categoryName": "교통",
-	"lastMonthAmount": 0,
-	"thisMonthAmount": 10000
-      }
+	"lastMonthExpense": 0,
+	"thisMonthExpense": 10000
+      },
+      {...}
     ],
-    "comparedToLastWeek": [
+    "weeklyExpenseByCategory": [
       {
 	"categoryId": 1,
 	"categoryName": "식비",
-	"lastWeekAmount": 15000,
-	"thisWeekAmount": 0
+	"lastWeekExpense": 15000,
+	"thisWeekExpense": 0
       },
       {
 	"categoryId": 2,
 	"categoryName": "교통",
-	"lastWeekAmount": 0,
-	"thisWeekAmount": 0
-      }
+	"lastWeekExpense": 0,
+	"thisWeekExpense": 0
+      },
+      {...}
     ]
   }
 }
