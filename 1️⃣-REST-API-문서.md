@@ -729,8 +729,9 @@ Content-Type: application/json
 
 | Name | Type | Description | Required |
 | --- | --- | --- | :---: |
-| monthlyExpenseByCategory | ComparedToLastMonth[ ] | 지난 달/이번 달 카테고리 별 지출 합계 | O |
-| weeklyExpenseByCategory | ComparedToLastWeek[ ] | 7일 전/오늘 카테고리 별 지출 합계 | O |
+| monthlyExpenseByCategory | MonthlyExpenseByCategory[ ] | 지난달/이번달 카테고리별 지출 합계 | O |
+| weeklyExpenseByCategory | WeeklyExpenseByCategory[ ] | 지난주/이번주 카테고리별 지출 합계 | O |
+
 - MonthlyExpenseByCategory
 
 | Name | Type | Description | Required |
@@ -739,6 +740,7 @@ Content-Type: application/json
 | categoryName | string | 카테고리 이름 | O |
 | lastMonthExpense | number | 해당 카테고리의 지난 달 지출 합계(단위: 원) | O |
 | thisMonthExpense | number | 해당 카테고리의 이번 달 지출 합계(단위: 원) | O |
+
 - WeeklyExpenseByCategory
 
 | Name | Type | Description | Required |
