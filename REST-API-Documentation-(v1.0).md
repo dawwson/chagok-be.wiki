@@ -151,7 +151,7 @@ Content-Type: application/json; charset=utf-8
 <br>
 <br>
 
-# 인증 API
+# 🔖 인증 API
 
 <br>
 
@@ -352,7 +352,7 @@ Content-Type: application/json
 <br>
 <br>
 
-# 사용자 API
+# 🔖 사용자 API
 
 <br>
 
@@ -486,7 +486,7 @@ Content-Type: application/json
 
 
 
-# 카테고리 API
+# 🔖 카테고리 API
 
 <br>
 
@@ -536,7 +536,7 @@ Content-Type: application/json
 
 <br>
 
-# 예산 API
+# 🔖 예산 API
 
 <br>
 
@@ -933,7 +933,7 @@ Content-Type: application/json
 <br>
 <br>
 
-# 내역 API
+# 🔖 내역 API
 
 <br>
 
@@ -1320,7 +1320,7 @@ Content-Type: application/json
 <br>
 <br>
 
-# 통계 API
+# 🔖 통계 API
 
 <br>
 
