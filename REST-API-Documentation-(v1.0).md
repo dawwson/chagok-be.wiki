@@ -155,7 +155,7 @@ Content-Type: application/json; charset=utf-8
 
 <br>
 
-## ✅ 회원가입
+## 회원가입
 
 - 새로운 사용자를 등록합니다.
 
@@ -214,7 +214,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 로그인
+## 로그인
 
 - 이메일과 비밀번호로 로그인한다. 성공시 `Set-Cookie` 헤더에 `JWT`가 저장됩니다.
 
@@ -286,7 +286,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 로그아웃
+## 로그아웃
 
 - cookie를 만료시켜 로그아웃 처리합니다.
 
@@ -307,7 +307,7 @@ Set-Cookie: accessToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT
 
 <br>
 
-## ✅ 회원 탈퇴
+## 회원 탈퇴
 
 - 사용자를 임시 삭제하고 로그아웃 처리합니다.
 
@@ -356,7 +356,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 사용자 조회 
+## 사용자 조회 
 
 - 요청을 보낸 사용자의 정보를 조회한다.
 
@@ -395,7 +395,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 사용자 프로필 수정
+## 사용자 프로필 수정
 
 - 요청을 보낸 사용자의 프로필 정보를 수정한다.
 
@@ -438,7 +438,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 사용자 비밀번호 수정
+## 사용자 비밀번호 수정
 
 - 요청을 보낸 사용자의 비밀번호를 수정한다.
 
@@ -490,7 +490,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 카테고리 목록 조회
+## 카테고리 목록 조회
 
 - 서비스에서 제공하는 기본 카테고리와 사용자 지정 카테고리를 포함하여 모든 카테고리 목록을 조회합니다.
 
@@ -540,7 +540,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 예산 생성
+## 예산 생성
 
 - 새로운 월별 예산을 생성합니다.
 - `amount`를 `0`으로 설정한 카테고리의 예산도 모두 포함하여 요청합니다.
@@ -653,7 +653,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 예산 수정
+## 예산 수정
 
 - 예산을 일괄 수정합니다. 
 - 모든 카테고리의 예산을 포함하여 요청합니다.
@@ -758,7 +758,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 예산 조회
+## 예산 조회
 
 - 특정 연도/달의 예산을 조회합니다.
 - 예산이 없는 경우 `id`는 `null`, `amount`는 `0`으로 지정하여 보냅니다.
@@ -847,7 +847,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 예산 추천
+## 예산 추천
 
 - 카테고리별 예산을 자동 생성하여 반환합니다.
 - 모든 카테고리에 대한 예산이 반환됩니다.
@@ -937,7 +937,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 내역 생성
+## 내역 생성
 
 - 수입 또는 지출 내역을 생성합니다.
 
@@ -1014,7 +1014,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 내역 수정
+## 내역 수정
 
 - 내역을 수정합니다.
 
@@ -1110,7 +1110,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 내역 목록 조회
+## 내역 목록 조회
 
 - 지정한 날짜 구간(경계 포함)의 내역을 모두 조회합니다.
 - 🚧 TODO: [ 카테고리, 지출 금액 구간 ] 필터링 🚧
@@ -1166,7 +1166,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 내역 합계 조회
+## 내역 합계 조회
 
 - 지정한 날짜 구간(경계 포함)의 수입/지출 합계를 조회합니다.
 - 합계 제외 처리한 내역은 합계에서 제외되지만, 내역 목록 조회 API 응답에는 포함됩니다.
@@ -1212,7 +1212,7 @@ Content-Type: application/json
 <br>
 
 
-## ✅ 내역 상세 조회
+## 내역 상세 조회
 
 - 특정 내역을 상세 조회합니다.
 
@@ -1283,7 +1283,7 @@ Content-Type: application/json
 <br>
 <br>
 
-## ✅ 내역 삭제
+## 내역 삭제
 
 - 특정 지출 내역을 삭제합니다.
 
@@ -1324,7 +1324,7 @@ Content-Type: application/json
 
 <br>
 
-## ✅ 지출 통계 조회
+## 지출 통계 조회
 
 - 전년도 동월 대비 & 전월 대비 카테고리별 지출 통계를 조회합니다.
 - 통계 제외 처리한 내역은 통계에서 제외되지만, 내역 목록 조회 API 응답에는 포함됩니다.
