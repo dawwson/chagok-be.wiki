@@ -331,7 +331,7 @@ Content-Type: application/json
 
 ```http
 HTTP/1.1 204 No Content
-Set-CookieaccessToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT
+Set-Cookie: accessToken=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT
 ```
 
 - 실패 : 이메일 불일치
